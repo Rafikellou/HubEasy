@@ -174,7 +174,7 @@ export default async function NotreMethodePage({ params }: { params: { locale: s
                   {t('hero_cta1')}
                 </Button>
               </Link>
-              <Link href={`/${params.locale}/tarifs`}>
+              <Link href={`/${params.locale}/cas-clients`}>
                 <Button variant="outline" className="bg-white/20 backdrop-blur-sm border-2 border-white text-white hover:bg-white hover:text-gray-900 font-light px-10 py-5 rounded-full text-lg transition-all duration-300">
                   {t('hero_cta2')}
                 </Button>

@@ -310,14 +310,14 @@ export default async function Home({ params }: { params: { locale: string }}) {
         </div>
       </section>
 
-      {/* Pricing Section */}
+      {/* Method Section (no public prices: audit, roadmap, phased quotes) */}
       <section className="py-24 sm:py-32 bg-gray-50">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <AnimatedSection animation="fade-up">
             <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-5xl">{t('pricing_title')}</h2>
             <p className="mt-6 text-lg leading-8 text-gray-600">{t('pricing_subtitle')}</p>
             <div className="mt-10">
-              <Link href={`/${locale}/tarifs`}>
+              <Link href={`/${locale}/contact`}>
                 <Button 
                   className="bg-red-600 text-white hover:bg-red-700 font-light px-8 py-3 rounded-full text-lg transition-all duration-300 hover:scale-105"
                 >
@@ -377,5 +377,5 @@ export default async function Home({ params }: { params: { locale: string }}) {
 }
 
 export function generateStaticParams() {
-  return [{ locale: 'fr' }, { locale: 'en' }];
+  return [{ locale: 'fr' }];
 }

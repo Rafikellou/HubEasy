@@ -340,7 +340,7 @@ export default async function HubEasyAIPage({ params }: { params: { locale: stri
                   {t('final_cta1')}
                 </Button>
               </Link>
-              <Link href={`/${params.locale}/tarifs`}>
+              <Link href={`/${params.locale}/cas-clients`}>
                 <Button 
                   size="lg"
                   variant="ghost"

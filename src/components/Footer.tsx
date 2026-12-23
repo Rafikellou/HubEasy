@@ -30,33 +30,28 @@ export default function Footer() {
             <h4 className="text-lg font-semibold text-white mb-6">Services</h4>
             <ul className="space-y-3">
               <li>
-                <Link href="/services" className="text-gray-400 hover:text-white transition-colors text-sm">
+                <Link href="/fr/services" className="text-gray-400 hover:text-white transition-colors text-sm">
                   Audit HubSpot
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="text-gray-400 hover:text-white transition-colors text-sm">
+                <Link href="/fr/services" className="text-gray-400 hover:text-white transition-colors text-sm">
                   Intégration & Migration
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="text-gray-400 hover:text-white transition-colors text-sm">
+                <Link href="/fr/services" className="text-gray-400 hover:text-white transition-colors text-sm">
                   Support & Optimisation
                 </Link>
               </li>
               <li>
-                <Link href="/tarifs" className="text-gray-400 hover:text-white transition-colors text-sm">
+                <Link href="/fr/hubeasy-ai" className="text-gray-400 hover:text-white transition-colors text-sm">
                   Agents IA
                 </Link>
               </li>
               <li>
-                <Link href="/integrations" className="text-gray-400 hover:text-white transition-colors text-sm">
+                <Link href="/fr/integrations" className="text-gray-400 hover:text-white transition-colors text-sm">
                   Intégrations
-                </Link>
-              </li>
-              <li>
-                <Link href="/tarifs" className="text-gray-400 hover:text-white transition-colors text-sm">
-                  Tarifs
                 </Link>
               </li>
             </ul>
@@ -67,27 +62,27 @@ export default function Footer() {
             <h4 className="text-lg font-semibold text-white mb-6">Entreprise</h4>
             <ul className="space-y-3">
               <li>
-                <Link href="/agence/notre-vocation" className="text-gray-400 hover:text-white transition-colors text-sm">
+                <Link href="/fr/agence/notre-vocation" className="text-gray-400 hover:text-white transition-colors text-sm">
                   Notre vocation
                 </Link>
               </li>
               <li>
-                <Link href="/agence-hubspot" className="text-gray-400 hover:text-white transition-colors text-sm">
+                <Link href="/fr/agence-hubspot" className="text-gray-400 hover:text-white transition-colors text-sm">
                   Notre méthode
                 </Link>
               </li>
               <li>
-                <Link href="/cas-clients" className="text-gray-400 hover:text-white transition-colors text-sm">
+                <Link href="/fr/cas-clients" className="text-gray-400 hover:text-white transition-colors text-sm">
                   Cas clients
                 </Link>
               </li>
               <li>
-                <Link href="/articles" className="text-gray-400 hover:text-white transition-colors text-sm">
+                <Link href="/fr/articles" className="text-gray-400 hover:text-white transition-colors text-sm">
                   Articles
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-gray-400 hover:text-white transition-colors text-sm">
+                <Link href="/fr/contact" className="text-gray-400 hover:text-white transition-colors text-sm">
                   Contact
                 </Link>
               </li>
@@ -99,7 +94,7 @@ export default function Footer() {
             <h4 className="text-lg font-semibold text-white mb-6">Spécialisations</h4>
             <ul className="space-y-3 mb-8">
               <li>
-                <Link href="/salesforce" className="text-gray-400 hover:text-white transition-colors text-sm">
+                <Link href="/fr/salesforce" className="text-gray-400 hover:text-white transition-colors text-sm">
                   Salesforce
                 </Link>
               </li>
@@ -108,12 +103,12 @@ export default function Footer() {
             <h4 className="text-sm font-semibold text-gray-300 mb-3">Légal</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/mentions-legales" className="text-gray-500 hover:text-gray-300 transition-colors text-xs">
+                <Link href="/fr/mentions-legales" className="text-gray-500 hover:text-gray-300 transition-colors text-xs">
                   Mentions légales
                 </Link>
               </li>
               <li>
-                <Link href="/politique-confidentialite" className="text-gray-500 hover:text-gray-300 transition-colors text-xs">
+                <Link href="/fr/politique-confidentialite" className="text-gray-500 hover:text-gray-300 transition-colors text-xs">
                   Politique de confidentialité
                 </Link>
               </li>

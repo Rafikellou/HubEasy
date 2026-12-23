@@ -1,7 +1,7 @@
 {
   "Header": {
     "integrations": "Intégrations",
-    "pricing": "Tarifs",
+    "pricing": "Cas clients",
     "agency": "L'agence",
     "agency_our_mission": "Notre vocation",
     "agency_method": "Notre méthode",
@@ -46,9 +46,9 @@
     "strength_3_title": "Notre agilité",
     "strength_3_desc": "Pour livrer des projets ultra fluides.",
     "services_more": "En savoir plus sur nos services",
-    "pricing_title": "Nos tarifs",
-    "pricing_subtitle": "Des packs simples, sans surprise. Pas d’heures facturées, pas de coûts cachés. Toujours basés sur le résultat.",
-    "pricing_cta": "Voir nos offres",
+    "pricing_title": "Comment on travaille",
+    "pricing_subtitle": "Tout commence par un audit et une feuille de route. On livre ensuite par phases, avec un devis par phase : vous payez des livrables, pas des heures.",
+    "pricing_cta": "Parler de votre projet",
     "final_title": "Prêt à simplifier HubSpot ?",
     "final_subtitle": "Vous venez d’acheter HubSpot ? Assurez-vous qu’il fonctionne simplement.",
     "final_cta": "Planifier un appel",
@@ -60,7 +60,7 @@
     "title_part2": "nous",
     "subtitle": "Nous sommes là pour discuter de votre projet. Choisissez la méthode qui vous convient le mieux.",
     "meeting_title": "Planifiez un appel avec Rafik",
-    "meeting_subtitle": "Co-fondateur de HubEasy, Rafik vous accompagne dans votre réflexion stratégique avec une approche personnalisée.",
+    "meeting_subtitle": "Fondateur de HubEasy, Rafik vous accompagne dans votre réflexion stratégique avec une approche personnalisée.",
     "form_title": "Ou envoyez-nous un message",
     "form_subtitle": "Décrivez votre projet et vos besoins. Nous vous recontacterons rapidement pour échanger sur vos objectifs."
   },
@@ -214,7 +214,7 @@
     "cta_title_part2": "commencer",
     "cta_subtitle": "Discutons de vos besoins et créons ensemble la solution HubSpot parfaite pour votre entreprise.",
     "cta_primary": "Planifier un appel",
-    "cta_secondary": "Voir nos tarifs"
+    "cta_secondary": "Voir nos cas clients"
   },
   "ClientCases": {
     "hero_alt": "Client satisfait, succès projet HubSpot",
@@ -231,7 +231,7 @@
     "case1_context": "+500 millions de CA, Legaltech en hyper croissance",
     "case1_challenge": "Fragmentation des données clients entre plusieurs systèmes",
     "case1_solution1": "Intégration complète Salesforce ↔ HubSpot",
-    "case1_solution2": "Synchronisation unidirectionnelle des contacts et opportunités",
+    "case1_solution2": "Synchronisation bidirectionnelle des contacts et opportunités",
     "case1_solution3": "Automatisation des workflows de qualification",
     "case1_solution4": "Création de dashboards unifiés pour Sales & Marketing",
     "case1_result1": "Taux de conversion leads qualifiés",
@@ -314,7 +314,7 @@
     "hero_title_highlight": "HubSpot",
     "hero_subtitle": "Agence HubSpot certifiée et partenaire officiel. Implémentations, migrations et intégrations HubSpot. Simple, propre, mesurable.",
     "hero_cta1": "Discuter de mon projet",
-    "hero_cta2": "Voir les offres",
+    "hero_cta2": "Voir nos cas clients",
     "why_title": "Pourquoi HubEasy ?",
     "why_subtitle": "Nous allons au bout du bout pour rendre HubSpot réellement utile à vos équipes. De A à Z : cadrage, exécution, adoption.",
     "benefit1_title": "Déploiements rapides",
@@ -382,13 +382,13 @@
     "mission_subtitle": "Transformer HubSpot en un outil clair, fluide et connecté à vos systèmes. Pas de complexité, juste de l'efficacité.",
     "founders_title": "Derrière",
     "founders_title_highlight": "HubEasy",
-    "founders_subtitle": "Deux cofondateurs, deux cerveaux complémentaires.",
-    "rafik_alt": "Rafik, cofondateur de HubEasy",
-    "rafik_name": "Rafik",
-    "rafik_role": "Cofondateur — Cerveau Sales & MKG",
-    "rafik_exp1": "Marketing international (Coca-Cola, PMI)",
-    "rafik_exp2": "E-commerce (Shopify)",
-    "rafik_exp3": "Intégrations complexes HubSpot ↔ ERP ↔ Salesforce",
+    "founders_subtitle": "Un fondateur, votre interlocuteur du premier appel à la livraison.",
+    "rafik_alt": "Rafik Kellou, fondateur de HubEasy",
+    "rafik_name": "Rafik Kellou",
+    "rafik_role": "Fondateur",
+    "rafik_exp1": "8 ans de marketing pour des multinationales (Coca-Cola, PMI)",
+    "rafik_exp2": "Plus de 6 ans d'expertise CRM et data",
+    "rafik_exp3": "Certifié HubSpot Implementation for Partners, expert Salesforce",
     "ahmed_alt": "Ahmed, cofondateur de HubEasy",
     "ahmed_name": "Ahmed",
     "ahmed_role": "Cofondateur — Cerveau Data & Tech",
@@ -519,7 +519,7 @@
     "final_title": "Prêt à automatiser votre croissance ?",
     "final_subtitle": "Parlons de vos processus et de vos données : nous vous dirons où un agent IA peut vraiment vous faire gagner du temps.",
     "final_cta1": "Demander une démo gratuite",
-    "final_cta2": "Voir les tarifs"
+    "final_cta2": "Voir nos cas clients"
   },
   "HubEasySport": {
     "hero_img_alt": "Équipe sportive célébrant une victoire",

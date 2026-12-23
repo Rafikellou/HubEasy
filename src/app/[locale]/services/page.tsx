@@ -145,7 +145,7 @@ export default async function Services({ params }: { params: { locale: string }}
                   <div className="absolute inset-0 bg-gradient-to-r from-orange-600 via-red-600 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 </Button>
               </Link>
-              <Link href={`/${params.locale}/tarifs`}>
+              <Link href={`/${params.locale}/cas-clients`}>
                 <Button variant="outline" className="border-2 border-red-500 text-red-500 hover:bg-gradient-to-r hover:from-red-500 hover:via-red-600 hover:to-pink-500 hover:text-white hover:border-transparent font-light px-12 py-6 rounded-full text-lg transition-all duration-500 hover:scale-105">
                   {t('cta_secondary')}
                 </Button>

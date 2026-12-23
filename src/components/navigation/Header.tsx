@@ -2,14 +2,13 @@
 
 import { Fragment, useState } from 'react';
 import Link from 'next/link';
-import { Menu, X, Users, Cloud, Brain, Trophy } from 'lucide-react';
+import { Menu, X, Users, Cloud, Brain } from 'lucide-react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Popover, Transition } from '@headlessui/react';
 import { ChevronDownIcon } from '@heroicons/react/20/solid';
 import { UsersIcon, CloudIcon, NewspaperIcon } from '@heroicons/react/24/outline';
 import { useTranslations, useLocale } from 'next-intl';
-import LanguageSwitcher from './LanguageSwitcher';
 import { useChatbot } from '@/context/ChatbotContext';
 import { cn } from '@/lib/utils';
 
@@ -56,7 +55,7 @@ export default function Header() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-10">
             <Link href={`/${locale}/integrations`} className="text-gray-600 hover:text-red-500 transition-colors duration-300 font-light">{t('integrations')}</Link>
-            <Link href={`/${locale}/tarifs`} className="text-gray-600 hover:text-red-500 transition-colors duration-300 font-light">{t('pricing')}</Link>
+            <Link href={`/${locale}/cas-clients`} className="text-gray-600 hover:text-red-500 transition-colors duration-300 font-light">{t('pricing')}</Link>
 
             {/* Agency Dropdown */}
             <div
@@ -107,15 +106,6 @@ export default function Header() {
                     </div>
                     {t('agency_ai')}
                   </Link>
-                  <Link
-                    href={`/${locale}/hubeasy-sport`}
-                    className="group flex items-center gap-x-4 rounded-lg p-3 text-sm font-light leading-6 text-gray-700 hover:bg-gray-50 hover:text-red-500 transition-all duration-200"
-                  >
-                    <div className="flex h-10 w-10 flex-none items-center justify-center rounded-lg bg-gray-50 group-hover:bg-red-50 transition-all duration-200">
-                      <Trophy className="h-6 w-6 text-gray-600 group-hover:text-red-500 transition-all duration-200" aria-hidden="true" />
-                    </div>
-                    {t('agency_sport')}
-                  </Link>
                 </div>
               </Transition>
             </div>
@@ -162,7 +152,6 @@ export default function Header() {
 
             <Link href={`/${locale}/contact`} className="px-4 py-1.5 rounded-full border border-red-500 text-red-600 hover:bg-red-50 transition-colors duration-300 font-medium">{t('contact')}</Link>
 
-            <LanguageSwitcher />
           </div>
 
           {/* Desktop CTA Button removed as requested */}
@@ -191,14 +180,13 @@ export default function Header() {
           }`}>
           <div className="px-2 pt-2 pb-3 space-y-1 bg-white/95 backdrop-blur-md rounded-lg mt-2 border border-gray-200/50 shadow-lg">
             <Link href={`/${locale}/integrations`} className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-500 hover:bg-gray-50" onClick={() => setIsMenuOpen(false)}>{t('integrations')}</Link>
-            <Link href={`/${locale}/tarifs`} className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-500 hover:bg-gray-50" onClick={() => setIsMenuOpen(false)}>{t('pricing')}</Link>
+            <Link href={`/${locale}/cas-clients`} className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-500 hover:bg-gray-50" onClick={() => setIsMenuOpen(false)}>{t('pricing')}</Link>
 
             <div className="px-3 py-2 font-medium text-gray-700">{t('agency')}</div>
             <div className="pl-4">
               <Link href={`/${locale}/agence/notre-vocation`} className="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-red-500 hover:bg-gray-50" onClick={() => setIsMenuOpen(false)}>{t('agency_our_mission')}</Link>
               <Link href={`/${locale}/agence-hubspot`} className="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-red-500 hover:bg-gray-50" onClick={() => setIsMenuOpen(false)}>{t('agency_method')}</Link>
               <Link href={`/${locale}/hubeasy-ai`} className="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-red-500 hover:bg-gray-50" onClick={() => setIsMenuOpen(false)}>{t('agency_ai')}</Link>
-              <Link href={`/${locale}/hubeasy-sport`} className="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-red-500 hover:bg-gray-50" onClick={() => setIsMenuOpen(false)}>{t('agency_sport')}</Link>
             </div>
 
             <div className="px-3 py-2 font-medium text-gray-700">{t('resources')}</div>
@@ -216,7 +204,6 @@ export default function Header() {
             </div>
             <Link href={`/${locale}/contact`} className="block px-3 py-2 rounded-full border border-red-500 text-red-600 text-base font-medium hover:bg-red-50" onClick={() => setIsMenuOpen(false)}>{t('contact')}</Link>
 
-            <div className="px-3 py-2"><LanguageSwitcher /></div>
           </div>
           {/* Mobile CTA removed as requested */}
         </div>

@@ -78,7 +78,6 @@ export const defaultMetadata: Metadata = {
     canonical: 'https://www.hubeasy.fr',
     languages: {
       'fr-FR': 'https://www.hubeasy.fr/fr',
-      'en-US': 'https://www.hubeasy.fr/en',
     },
   },
 }
@@ -127,7 +126,6 @@ export function generatePageMetadata({
       canonical: fullCanonical,
       languages: {
         'fr-FR': fullCanonical.replace(`/${locale}/`, '/fr/'),
-        'en-US': fullCanonical.replace(`/${locale}/`, '/en/'),
       },
     },
   }
