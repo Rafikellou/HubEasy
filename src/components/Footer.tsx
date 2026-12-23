@@ -1,143 +1,55 @@
 import Link from 'next/link';
-import { MapPin } from 'lucide-react';
+import { BYOU_URL, CONTACT_EMAIL, LINKEDIN_URL, NAV } from '@/content/site';
+import { Logo } from './Header';
+import { Container } from './ui';
 
-export default function Footer() {
+const linkClass = 'text-line-strong no-underline hover:text-white';
+
+export function Footer() {
   return (
-    <footer className="bg-gray-900 text-white">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          
-          {/* Company Info */}
-          <div className="lg:col-span-1">
-            <div className="mb-6">
-              <h3 className="text-2xl font-bold text-white mb-2">HubEasy</h3>
-              <p className="text-gray-400 text-sm leading-relaxed">
-                Intégration HubSpot simplifiée pour PME et ETI. 
-                Nous rendons HubSpot facile à utiliser au quotidien.
-              </p>
-            </div>
-            
-            <div className="space-y-3">
-              <div className="flex items-center text-sm text-gray-400">
-                <MapPin className="w-4 h-4 mr-3 flex-shrink-0" />
-                <span>6 Rue d'Armaillé<br />75017 Paris, France</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h4 className="text-lg font-semibold text-white mb-6">Services</h4>
-            <ul className="space-y-3">
-              <li>
-                <Link href="/fr/services" className="text-gray-400 hover:text-white transition-colors text-sm">
-                  Audit HubSpot
-                </Link>
-              </li>
-              <li>
-                <Link href="/fr/services" className="text-gray-400 hover:text-white transition-colors text-sm">
-                  Intégration & Migration
-                </Link>
-              </li>
-              <li>
-                <Link href="/fr/services" className="text-gray-400 hover:text-white transition-colors text-sm">
-                  Support & Optimisation
-                </Link>
-              </li>
-              <li>
-                <Link href="/fr/hubeasy-ai" className="text-gray-400 hover:text-white transition-colors text-sm">
-                  Agents IA
-                </Link>
-              </li>
-              <li>
-                <Link href="/fr/integrations" className="text-gray-400 hover:text-white transition-colors text-sm">
-                  Intégrations
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Company */}
-          <div>
-            <h4 className="text-lg font-semibold text-white mb-6">Entreprise</h4>
-            <ul className="space-y-3">
-              <li>
-                <Link href="/fr/agence/notre-vocation" className="text-gray-400 hover:text-white transition-colors text-sm">
-                  Notre vocation
-                </Link>
-              </li>
-              <li>
-                <Link href="/fr/agence-hubspot" className="text-gray-400 hover:text-white transition-colors text-sm">
-                  Notre méthode
-                </Link>
-              </li>
-              <li>
-                <Link href="/fr/cas-clients" className="text-gray-400 hover:text-white transition-colors text-sm">
-                  Cas clients
-                </Link>
-              </li>
-              <li>
-                <Link href="/fr/articles" className="text-gray-400 hover:text-white transition-colors text-sm">
-                  Articles
-                </Link>
-              </li>
-              <li>
-                <Link href="/fr/contact" className="text-gray-400 hover:text-white transition-colors text-sm">
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Specializations & Legal */}
-          <div>
-            <h4 className="text-lg font-semibold text-white mb-6">Spécialisations</h4>
-            <ul className="space-y-3 mb-8">
-              <li>
-                <Link href="/fr/salesforce" className="text-gray-400 hover:text-white transition-colors text-sm">
-                  Salesforce
-                </Link>
-              </li>
-            </ul>
-
-            <h4 className="text-sm font-semibold text-gray-300 mb-3">Légal</h4>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/fr/mentions-legales" className="text-gray-500 hover:text-gray-300 transition-colors text-xs">
-                  Mentions légales
-                </Link>
-              </li>
-              <li>
-                <Link href="/fr/politique-confidentialite" className="text-gray-500 hover:text-gray-300 transition-colors text-xs">
-                  Politique de confidentialité
-                </Link>
-              </li>
-            </ul>
-          </div>
+    <footer className="bg-ink text-sm text-line-strong">
+      <Container className="grid gap-10 py-12 sm:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <Logo className="text-xl text-white" />
+          <p className="mt-3 max-w-[340px]">
+            Agence IA connectée au CRM · Partenaire HubSpot · Paris
+          </p>
+          <p className="mt-3">
+            <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>
+              {CONTACT_EMAIL}
+            </a>
+          </p>
         </div>
-
-        {/* Bottom Bar */}
-        <div className="border-t border-gray-800 mt-12 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            
-            {/* Copyright */}
-            <div className="text-center md:text-right">
-              <p className="text-gray-500 text-xs mb-1">
-                © 2024 HubEasy. Tous droits réservés.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Decorative Element */}
-        <div className="mt-8 pt-8 border-t border-gray-800">
-          <div className="text-center">
-            <p className="text-gray-500 text-xs italic">
-              "Nous rendons HubSpot simple et efficace pour votre business"
-            </p>
-          </div>
-        </div>
-      </div>
+        <nav aria-label="Pied de page : offres">
+          <p className="mb-3 font-semibold text-white">Ce que nous faisons</p>
+          <ul className="space-y-2">
+            {NAV.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className={linkClass}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label="Pied de page : HubEasy">
+          <p className="mb-3 font-semibold text-white">HubEasy</p>
+          <ul className="space-y-2">
+            <li><Link href="/a-propos" className={linkClass}>À propos</Link></li>
+            <li><Link href="/blog" className={linkClass}>Blog</Link></li>
+            <li><Link href="/diagnostic" className={linkClass}>Réserver un diagnostic</Link></li>
+            <li><a href={BYOU_URL} className={linkClass} target="_blank" rel="noopener noreferrer">Byou, notre CRM</a></li>
+            <li><a href={LINKEDIN_URL} className={linkClass} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </nav>
+      </Container>
+      <Container className="flex flex-wrap justify-between gap-4 border-t border-white/10 py-6">
+        <span>© {new Date().getFullYear()} HubEasy</span>
+        <span className="flex gap-5">
+          <Link href="/mentions-legales" className={linkClass}>Mentions légales</Link>
+          <Link href="/confidentialite" className={linkClass}>Confidentialité</Link>
+        </span>
+      </Container>
     </footer>
   );
 }

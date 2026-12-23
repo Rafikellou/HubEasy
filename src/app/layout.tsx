@@ -1,73 +1,94 @@
-import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Inter, Instrument_Sans } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
-import { ThemeProvider } from '@/components/theme-provider';
-import { getLocale } from 'next-intl/server';
-import GoogleTagManager from '@/components/GoogleTagManager';
-import { ChatbotProvider } from '@/context/ChatbotContext';
-import { ChatLayoutWrapper } from '@/components/chatbot/ChatLayoutWrapper';
-import { LukeChatbot } from '@/components/chatbot/LukeChatbot';
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
+import { JsonLd } from '@/components/ui';
+import { LukeChatbot } from '@/components/LukeChatbot';
+import { DESCRIPTION, FOUNDER, LINKEDIN_URL, SITE_NAME, SITE_URL, TAGLINE } from '@/content/site';
 
-const inter = Inter({
+const inter = Inter({ subsets: ['latin'], weight: ['400', '600'], variable: '--font-inter', display: 'swap' });
+const instrument = Instrument_Sans({
   subsets: ['latin'],
-  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
-  display: 'swap'
+  weight: ['500', '600', '700'],
+  variable: '--font-instrument',
+  display: 'swap',
 });
 
+const GTM_ID = 'GTM-MLNZQTVV';
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.hubeasy.fr'),
-  title: 'HubEasy - Agence HubSpot | Intégrateur & Partenaire HubSpot Certifié',
-  description: 'Agence HubSpot certifiée spécialisée dans l\'intégration, migration et optimisation HubSpot pour PME/ETI B2B. Partenaire HubSpot officiel avec expertise technique.',
-  keywords: 'agence HubSpot, intégrateur HubSpot, partenaire HubSpot, intégration HubSpot, migration HubSpot, CRM HubSpot, marketing automation HubSpot, PME, ETI, B2B, certification HubSpot',
-  icons: {
-    icon: '/favicon.png',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} · Agence IA connectée au CRM`,
+    template: `%s · ${SITE_NAME}`,
   },
+  description: DESCRIPTION,
+  icons: { icon: '/favicon.png' },
   openGraph: {
-    title: 'HubEasy - Agence HubSpot | Intégrateur & Partenaire HubSpot Certifié',
-    description: 'Agence HubSpot certifiée spécialisée dans l\'intégration, migration et optimisation HubSpot pour PME/ETI B2B.',
     type: 'website',
     locale: 'fr_FR',
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} · ${TAGLINE}`,
+    description: DESCRIPTION,
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'HubEasy - Agence HubSpot | Intégrateur & Partenaire HubSpot Certifié',
-    description: 'Agence HubSpot certifiée spécialisée dans l\'intégration, migration et optimisation HubSpot pour PME/ETI B2B.',
-  },
-  // './' resolves to each page's own path (on metadataBase). A fixed URL here made
-  // every page without its own metadata declare the home page as its canonical.
-  alternates: {
-    canonical: './',
-  },
+  twitter: { card: 'summary_large_image' },
+  // './' resolves to each page's own URL, so every page is its own canonical.
+  alternates: { canonical: './' },
 };
 
-export default async function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const locale = await getLocale();
+export const viewport: Viewport = { themeColor: '#ffffff' };
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${SITE_URL}/#organisation`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/favicon.png`,
+      description: DESCRIPTION,
+      slogan: TAGLINE,
+      areaServed: 'FR',
+      address: { '@type': 'PostalAddress', addressLocality: 'Paris', addressCountry: 'FR' },
+      founder: { '@id': `${SITE_URL}/#fondateur` },
+      sameAs: [LINKEDIN_URL],
+      knowsAbout: ['Agents IA', 'CRM', 'HubSpot', 'Salesforce', 'Intégrations', 'Migration de CRM', 'n8n'],
+    },
+    {
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#fondateur`,
+      name: FOUNDER.name,
+      jobTitle: 'Fondateur de HubEasy',
+      worksFor: { '@id': `${SITE_URL}/#organisation` },
+      image: `${SITE_URL}${FOUNDER.photo}`,
+      url: `${SITE_URL}/a-propos`,
+      hasCredential: { '@type': 'EducationalOccupationalCredential', name: FOUNDER.certification },
+    },
+  ],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <head>
-        <GoogleTagManager gtmId="GTM-MLNZQTVV" />
-        <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/146755132.js"></script>
-      </head>
-      <body className={inter.className}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem
-          disableTransitionOnChange
+    <html lang="fr" className={`${inter.variable} ${instrument.variable}`}>
+      <body>
+        <Script id="gtm" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
+        </Script>
+        <a
+          href="#contenu"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
         >
-          <ChatbotProvider>
-            <ChatLayoutWrapper>
-              {children}
-            </ChatLayoutWrapper>
-            <LukeChatbot />
-          </ChatbotProvider>
-        </ThemeProvider>
+          Aller au contenu
+        </a>
+        <Header />
+        <main id="contenu">{children}</main>
+        <Footer />
+        <LukeChatbot />
+        <JsonLd data={organization} />
       </body>
     </html>
   );
 }
-

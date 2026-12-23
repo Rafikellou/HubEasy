@@ -1,111 +1,79 @@
-const createNextIntlPlugin = require('next-intl/plugin');
-const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
+/**
+ * 301 plan for the 2027 site (permanent redirects, served as 308 by Next).
+ * Old URLs existed with /fr, with /en and without a prefix (the old middleware added /fr):
+ * each one goes straight to its new page, in one hop.
+ */
+const MOVED = {
+  // HubSpot pages merged into the CRM offer (city pages included).
+  'agence-hubspot': '/crm-et-integrations',
+  'integrateur-hubspot': '/crm-et-integrations',
+  'partenaire-hubspot': '/crm-et-integrations',
+  'expert-hubspot': '/crm-et-integrations',
+  'agence-hubspot-paris': '/crm-et-integrations',
+  'integrateur-hubspot-lyon': '/crm-et-integrations',
+  'expert-hubspot-marseille': '/crm-et-integrations',
+  services: '/crm-et-integrations',
+  integrations: '/crm-et-integrations',
+  salesforce: '/crm-et-integrations',
+  'ressources/focus-salesforce': '/crm-et-integrations',
+  'hubeasy-ai': '/agents-ia',
+  'ressources/cas-clients': '/cas-clients',
+  contact: '/diagnostic',
+  agence: '/a-propos',
+  'agence/notre-vocation': '/a-propos',
+  ressources: '/blog',
+  'ressources/articles': '/blog',
+  articles: '/blog',
+  'articles/crm-clubs-sportifs-donnees-fans': '/blog',
+  'politique-confidentialite': '/confidentialite',
+  // Removed in Dec 2026.
+  tarifs: '/methode',
+  'hubeasy-sport': '/',
+  'questionnaire-amf': '/',
+};
+
+/** Pages that keep their path and only lose the language prefix. */
+const SAME = ['cas-clients', 'mentions-legales'];
+
+function redirects() {
+  const list = [];
+  for (const [from, to] of Object.entries(MOVED)) {
+    list.push({ source: `/:lang(fr|en)/${from}`, destination: to, permanent: true });
+    list.push({ source: `/${from}`, destination: to, permanent: true });
+  }
+  for (const path of SAME) {
+    list.push({ source: `/:lang(fr|en)/${path}`, destination: `/${path}`, permanent: true });
+  }
+  list.push(
+    { source: '/:lang(fr|en)/articles/:slug', destination: '/blog/:slug', permanent: true },
+    { source: '/articles/:slug', destination: '/blog/:slug', permanent: true },
+    { source: '/:lang(fr|en)', destination: '/', permanent: true },
+    // Anything else under an old prefix: same path without it (a 404 there if the page is gone).
+    { source: '/:lang(fr|en)/:path*', destination: '/:path*', permanent: true },
+  );
+  return list;
+}
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  trailingSlash: false,
-  generateEtags: true,
   poweredByHeader: false,
-  compress: true,
-  // Removed pages (Dec 2026): English version, pricing and sport. Permanent redirects keep their links and SEO.
   async redirects() {
+    return redirects();
+  },
+  async headers() {
     return [
-      { source: '/en', destination: '/fr', permanent: true },
-      { source: '/en/:path*', destination: '/fr/:path*', permanent: true },
-      { source: '/tarifs', destination: '/fr/services', permanent: true },
-      { source: '/fr/tarifs', destination: '/fr/services', permanent: true },
-      { source: '/hubeasy-sport', destination: '/fr', permanent: true },
-      { source: '/fr/hubeasy-sport', destination: '/fr', permanent: true },
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        ],
+      },
     ];
   },
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'raw.githubusercontent.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'cdn.jsdelivr.net',
-      },
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'upload.wikimedia.org',
-      },
-      {
-        protocol: 'https',
-        hostname: 'img.icons8.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'cdn.worldvectorlogo.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'woocommerce.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'd1eipm3vz40hy0.cloudfront.net',
-      },
-      {
-        protocol: 'https',
-        hostname: 'logos-world.net',
-      },
-      {
-        protocol: 'https',
-        hostname: 'a.slack-edge.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'ssl.gstatic.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'st1.zoom.us',
-      },
-      {
-        protocol: 'https',
-        hostname: 'images.typeform.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'd2eebagvwr542c.cloudfront.net',
-      },
-      {
-        protocol: 'https',
-        hostname: 'plugin.intuitcdn.net',
-      },
-      {
-        protocol: 'https',
-        hostname: 'www.cegid.com',
-      },
-    ],
-    domains: [
-      'source.unsplash.com',
-      'raw.githubusercontent.com',
-      'cdn.jsdelivr.net',
-      'images.unsplash.com',
-      'upload.wikimedia.org',
-      'img.icons8.com',
-      'cdn.worldvectorlogo.com',
-      'woocommerce.com',
-      'd1eipm3vz40hy0.cloudfront.net',
-      'logos-world.net',
-      'a.slack-edge.com',
-      'ssl.gstatic.com',
-      'st1.zoom.us',
-      'images.typeform.com',
-      'd2eebagvwr542c.cloudfront.net',
-      'plugin.intuitcdn.net',
-      'www.cegid.com',
-    ],
-  },
-}
+};
 
-module.exports = withNextIntl(nextConfig)
+module.exports = nextConfig;
