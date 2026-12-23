@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     description: 'Intégrateur HubSpot certifié à Lyon. Expert HubSpot pour entreprises lyonnaises avec expertise technique en intégration, migration et optimisation HubSpot.',
   },
   alternates: {
-    canonical: 'https://hubeasy.fr/fr/integrateur-hubspot-lyon',
+    canonical: 'https://www.hubeasy.fr/fr/integrateur-hubspot-lyon',
   },
 };
 
@@ -68,8 +68,8 @@ export default async function IntegrateurHubSpotLyonPage({ params }: { params: {
     '@type': 'ProfessionalService',
     name: 'HubEasy - Intégrateur HubSpot Lyon',
     description: 'Intégrateur HubSpot certifié à Lyon. Expert HubSpot pour entreprises lyonnaises avec expertise technique en intégration, migration et optimisation HubSpot.',
-    url: 'https://hubeasy.fr/integrateur-hubspot-lyon',
-    logo: 'https://hubeasy.fr/images/logo-hubeasy.png',
+    url: 'https://www.hubeasy.fr/integrateur-hubspot-lyon',
+    logo: 'https://www.hubeasy.fr/images/logo-hubeasy.png',
     address: {
       '@type': 'PostalAddress',
       streetAddress: '6 Rue d\'Armaillé',

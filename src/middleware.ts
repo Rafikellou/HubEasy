@@ -6,7 +6,9 @@ const defaultLocale = 'fr' as const;
 export default createMiddleware({
   locales: Array.from(locales),
   defaultLocale,
-  localePrefix: 'as-needed'
+  // 'always': every page lives under /fr or /en (as all internal links already do);
+  // unprefixed URLs redirect there instead of serving a duplicate copy.
+  localePrefix: 'always'
 });
 
 export const config = {

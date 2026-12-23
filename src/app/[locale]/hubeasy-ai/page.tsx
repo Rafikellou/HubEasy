@@ -1,7 +1,6 @@
 import AnimatedSection from '@/components/AnimatedSection';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import Image from 'next/image';
 import { 
   Search, Share2, Mail, Bot, TrendingUp, Clock, Users, 
   Target, BarChart3, CheckCircle, ArrowRight, Zap,
@@ -18,7 +17,6 @@ export default async function HubEasyAIPage({ params }: { params: { locale: stri
       name: 'Lucie',
       role: t('lucie_role'),
       description: t('lucie_description'),
-      photo: '/lucie-photo.png',
       icon: Search,
       color: 'from-blue-500 to-cyan-500',
       bgColor: 'bg-blue-50',
@@ -26,37 +24,26 @@ export default async function HubEasyAIPage({ params }: { params: { locale: stri
       capabilities: [
         {
           title: t('lucie_cap1_title'),
-          description: t('lucie_cap1_desc'),
-          value: t('lucie_cap1_value')
+          description: t('lucie_cap1_desc')
         },
         {
           title: t('lucie_cap2_title'),
-          description: t('lucie_cap2_desc'),
-          value: t('lucie_cap2_value')
+          description: t('lucie_cap2_desc')
         },
         {
           title: t('lucie_cap3_title'),
-          description: t('lucie_cap3_desc'),
-          value: t('lucie_cap3_value')
+          description: t('lucie_cap3_desc')
         },
         {
           title: t('lucie_cap4_title'),
-          description: t('lucie_cap4_desc'),
-          value: t('lucie_cap4_value')
+          description: t('lucie_cap4_desc')
         }
-      ],
-      metrics: [
-        { label: t('lucie_metric1_label'), value: t('lucie_metric1_value'), icon: Clock },
-        { label: t('lucie_metric2_label'), value: t('lucie_metric2_value'), icon: Users },
-        { label: t('lucie_metric3_label'), value: t('lucie_metric3_value'), icon: TrendingUp },
-        { label: t('lucie_metric4_label'), value: t('lucie_metric4_value'), icon: DollarSign }
       ]
     },
     {
       name: 'Théo',
       role: t('theo_role'),
       description: t('theo_description'),
-      photo: '/theo-photo.png',
       icon: Share2,
       color: 'from-green-500 to-emerald-500',
       bgColor: 'bg-green-50',
@@ -64,37 +51,26 @@ export default async function HubEasyAIPage({ params }: { params: { locale: stri
       capabilities: [
         {
           title: t('theo_cap1_title'),
-          description: t('theo_cap1_desc'),
-          value: t('theo_cap1_value')
+          description: t('theo_cap1_desc')
         },
         {
           title: t('theo_cap2_title'),
-          description: t('theo_cap2_desc'),
-          value: t('theo_cap2_value')
+          description: t('theo_cap2_desc')
         },
         {
           title: t('theo_cap3_title'),
-          description: t('theo_cap3_desc'),
-          value: t('theo_cap3_value')
+          description: t('theo_cap3_desc')
         },
         {
           title: t('theo_cap4_title'),
-          description: t('theo_cap4_desc'),
-          value: t('theo_cap4_value')
+          description: t('theo_cap4_desc')
         }
-      ],
-      metrics: [
-        { label: t('theo_metric1_label'), value: t('theo_metric1_value'), icon: MessageSquare },
-        { label: t('theo_metric2_label'), value: t('theo_metric2_value'), icon: Star },
-        { label: t('theo_metric3_label'), value: t('theo_metric3_value'), icon: Target },
-        { label: t('theo_metric4_label'), value: t('theo_metric4_value'), icon: BarChart3 }
       ]
     },
     {
       name: 'Anna',
       role: t('anna_role'),
       description: t('anna_description'),
-      photo: '/anna-photo.png',
       icon: Mail,
       color: 'from-purple-500 to-pink-500',
       bgColor: 'bg-purple-50',
@@ -102,39 +78,23 @@ export default async function HubEasyAIPage({ params }: { params: { locale: stri
       capabilities: [
         {
           title: t('anna_cap1_title'),
-          description: t('anna_cap1_desc'),
-          value: t('anna_cap1_value')
+          description: t('anna_cap1_desc')
         },
         {
           title: t('anna_cap2_title'),
-          description: t('anna_cap2_desc'),
-          value: t('anna_cap2_value')
+          description: t('anna_cap2_desc')
         },
         {
           title: t('anna_cap3_title'),
-          description: t('anna_cap3_desc'),
-          value: t('anna_cap3_value')
+          description: t('anna_cap3_desc')
         },
         {
           title: t('anna_cap4_title'),
-          description: t('anna_cap4_desc'),
-          value: t('anna_cap4_value')
+          description: t('anna_cap4_desc')
         }
-      ],
-      metrics: [
-        { label: t('anna_metric1_label'), value: t('anna_metric1_value'), icon: Mail },
-        { label: t('anna_metric2_label'), value: t('anna_metric2_value'), icon: Bot },
-        { label: t('anna_metric3_label'), value: t('anna_metric3_value'), icon: Timer },
-        { label: t('anna_metric4_label'), value: t('anna_metric4_value'), icon: Target }
       ]
     }
   ];
-
-  const aiPricing = {
-    Lucie: { installation: t('lucie_price_install'), abonnement: t('lucie_price_monthly') },
-    Théo: { installation: t('theo_price_install'), abonnement: t('theo_price_monthly') },
-    Anna: { installation: t('anna_price_install'), abonnement: t('anna_price_monthly') }
-  };
 
   const benefits = [
     {
@@ -208,13 +168,8 @@ export default async function HubEasyAIPage({ params }: { params: { locale: stri
                 <div className="grid grid-cols-3 gap-4">
                   {aiAgents.map((agent, index) => (
                     <div key={agent.name} className="text-center group">
-                      <div className="relative w-20 h-20 mx-auto mb-3 rounded-full overflow-hidden border-4 border-white/20 group-hover:border-white/40 transition-all duration-300 group-hover:scale-110">
-                        <Image
-                          src={agent.photo}
-                          alt={`${agent.name} - ${agent.role}`}
-                          fill
-                          className="object-cover"
-                        />
+                      <div className={`flex items-center justify-center w-20 h-20 mx-auto mb-3 rounded-full bg-gradient-to-br ${agent.color} border-4 border-white/20`}>
+                        <agent.icon className="w-9 h-9 text-white" aria-hidden="true" />
                       </div>
                       <h3 className="text-sm font-semibold text-white">{agent.name}</h3>
                       <p className="text-xs text-gray-300">{agent.role.split(' ')[0]}</p>
@@ -281,13 +236,8 @@ export default async function HubEasyAIPage({ params }: { params: { locale: stri
                   {/* Agent Header */}
                   <div className="grid lg:grid-cols-3 gap-8 mb-12">
                     <div className="lg:col-span-1 text-center lg:text-left">
-                      <div className="relative w-32 h-32 mx-auto lg:mx-0 rounded-full overflow-hidden border-4 border-white shadow-xl mb-6">
-                        <Image
-                          src={agent.photo}
-                          alt={`${agent.name} - ${agent.role}`}
-                          fill
-                          className="object-cover"
-                        />
+                      <div className={`flex items-center justify-center w-32 h-32 mx-auto lg:mx-0 rounded-full bg-gradient-to-br ${agent.color} border-4 border-white shadow-xl mb-6`}>
+                        <agent.icon className="w-14 h-14 text-white" aria-hidden="true" />
                       </div>
                       <h3 className="text-3xl font-bold text-gray-900 mb-2">{agent.name}</h3>
                       <p className="text-lg font-medium text-gray-700 mb-4">{agent.role}</p>
@@ -295,27 +245,15 @@ export default async function HubEasyAIPage({ params }: { params: { locale: stri
                     </div>
 
                     <div className="lg:col-span-2">
-                      {/* Metrics */}
-                      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-                        {agent.metrics.map((metric, metricIndex) => (
-                          <div key={metricIndex} className="bg-white p-4 rounded-xl text-center shadow-md">
-                            <metric.icon className="w-6 h-6 text-gray-500 mx-auto mb-2" />
-                            <div className="text-xl font-bold text-gray-900">{metric.value}</div>
-                            <div className="text-sm text-gray-600">{metric.label}</div>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Capabilities */}
+                      {/* Capabilities (unsourced metrics and per-capability figures removed) */}
                       <div className="grid md:grid-cols-2 gap-6">
                         {agent.capabilities.map((capability, capIndex) => (
                           <div key={capIndex} className="bg-white p-6 rounded-xl shadow-md">
-                            <h4 className="font-semibold text-gray-900 mb-2">{capability.title}</h4>
-                            <p className="text-gray-600 text-sm mb-3">{capability.description}</p>
-                            <div className="inline-flex items-center text-green-600 font-medium text-sm">
-                              <CheckCircle className="w-4 h-4 mr-2" />
-                              {capability.value}
-                            </div>
+                            <h4 className="flex items-center font-semibold text-gray-900 mb-2">
+                              <CheckCircle className="w-4 h-4 mr-2 text-green-600 shrink-0" aria-hidden="true" />
+                              {capability.title}
+                            </h4>
+                            <p className="text-gray-600 text-sm">{capability.description}</p>
                           </div>
                         ))}
                       </div>
@@ -325,78 +263,6 @@ export default async function HubEasyAIPage({ params }: { params: { locale: stri
               </AnimatedSection>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Pricing Section */}
-      <section className="py-24 bg-gradient-to-br from-gray-50 to-blue-50">
-        <div className="max-w-6xl mx-auto px-6 lg:px-8">
-          <AnimatedSection animation="fade-up" className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              {t('pricing_title')}
-            </h2>
-            <p className="text-xl text-gray-600">
-              {t('pricing_subtitle')}
-            </p>
-          </AnimatedSection>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {aiAgents.map((agent, index) => (
-              <AnimatedSection key={agent.name} animation="fade-up" delay={index * 120} className="h-full">
-                <div className="bg-white rounded-2xl shadow-lg p-8 text-center hover:shadow-xl transition-shadow h-full flex flex-col">
-                  <div className="relative w-20 h-20 mx-auto mb-6">
-                    <Image
-                      src={agent.photo}
-                      alt={`${agent.name} - ${agent.role}`}
-                      fill
-                      className="object-cover rounded-full"
-                    />
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-1">{agent.name}</h3>
-                  <p className="text-sm font-medium text-blue-600 mb-4">{agent.role}</p>
-                  <p className="text-gray-600 text-sm leading-relaxed mb-6 line-clamp-3">{agent.description}</p>
-
-                  <div className="mt-4 pt-6 border-t border-gray-100">
-                    <div className="flex justify-between items-center mb-2">
-                      <span className="text-sm text-gray-500">{t('pricing_install_label')}</span>
-                      <span className="font-semibold text-red-600">
-                        {agent.name === 'Lucie' && aiPricing.Lucie.installation}
-                        {agent.name === 'Théo' && aiPricing.Théo.installation}
-                        {agent.name === 'Anna' && aiPricing.Anna.installation}
-                      </span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm text-gray-500">{t('pricing_monthly_label')}</span>
-                      <span className="font-semibold text-red-600">
-                        {agent.name === 'Lucie' && aiPricing.Lucie.abonnement}
-                        {agent.name === 'Théo' && aiPricing.Théo.abonnement}
-                        {agent.name === 'Anna' && aiPricing.Anna.abonnement}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="mt-auto pt-4">
-                    <Link href={`/${params.locale}/contact`}>
-                      <Button className="w-full rounded-full bg-blue-600 hover:bg-blue-700 text-white">
-                        {t('pricing_cta')}
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
-
-          <AnimatedSection animation="fade-up" delay={400} className="text-center mt-12">
-            <p className="text-gray-600 mb-6">
-              {t('pricing_details')}
-            </p>
-            <Link href={`/${params.locale}/tarifs`}>
-              <Button variant="outline" className="border-2 border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white rounded-full px-8 py-3">
-                {t('pricing_view_all')}
-              </Button>
-            </Link>
-          </AnimatedSection>
         </div>
       </section>
 

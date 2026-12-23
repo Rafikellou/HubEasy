@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     description: 'Partenaire HubSpot officiel en France. Agence certifiée avec accès privilégié aux ressources HubSpot et expertise reconnue.',
   },
   alternates: {
-    canonical: 'https://hubeasy.fr/fr/partenaire-hubspot',
+    canonical: 'https://www.hubeasy.fr/fr/partenaire-hubspot',
   },
 };
 
@@ -78,8 +78,8 @@ export default async function PartenaireHubSpotPage({ params }: { params: { loca
     '@type': 'Organization',
     name: 'HubEasy - Partenaire HubSpot Officiel',
     description: 'Partenaire HubSpot officiel et agence certifiée spécialisée dans l\'intégration et l\'optimisation HubSpot.',
-    url: 'https://hubeasy.fr/partenaire-hubspot',
-    logo: 'https://hubeasy.fr/images/logo-hubeasy.png',
+    url: 'https://www.hubeasy.fr/partenaire-hubspot',
+    logo: 'https://www.hubeasy.fr/images/logo-hubeasy.png',
     address: {
       '@type': 'PostalAddress',
       streetAddress: '6 Rue d\'Armaillé',

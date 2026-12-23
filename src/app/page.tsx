@@ -2,9 +2,9 @@ import { redirect } from 'next/navigation';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hubeasy.fr'),
+  metadataBase: new URL('https://www.hubeasy.fr'),
   alternates: {
-    canonical: 'https://hubeasy.fr/fr',
+    canonical: 'https://www.hubeasy.fr/fr',
   },
   robots: {
     index: false,

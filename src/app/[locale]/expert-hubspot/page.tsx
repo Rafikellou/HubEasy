@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     description: 'Expert HubSpot certifié en France. Consultant spécialisé en stratégie HubSpot, optimisation et accompagnement pour PME/ETI B2B.',
   },
   alternates: {
-    canonical: 'https://hubeasy.fr/fr/expert-hubspot',
+    canonical: 'https://www.hubeasy.fr/fr/expert-hubspot',
   },
 };
 
@@ -78,8 +78,8 @@ export default async function ExpertHubSpotPage({ params }: { params: { locale: 
     '@type': 'ProfessionalService',
     name: 'HubEasy - Expert HubSpot France',
     description: 'Expert HubSpot certifié et consultant spécialisé en stratégie HubSpot, optimisation et accompagnement pour PME/ETI B2B.',
-    url: 'https://hubeasy.fr/expert-hubspot',
-    logo: 'https://hubeasy.fr/images/logo-hubeasy.png',
+    url: 'https://www.hubeasy.fr/expert-hubspot',
+    logo: 'https://www.hubeasy.fr/images/logo-hubeasy.png',
     address: {
       '@type': 'PostalAddress',
       streetAddress: '6 Rue d\'Armaillé',

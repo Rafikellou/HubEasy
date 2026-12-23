@@ -59,7 +59,6 @@ export const LukeChatbot = () => {
 
         const requestTimestamp = new Date().toISOString();
         console.log(`[${requestTimestamp}] 🚀 Frontend - Envoi message à Luke`);
-        console.log(`[Frontend] Message utilisateur:`, userMessage.content);
         console.log(`[Frontend] Nombre total de messages:`, messages.length + 1);
 
         try {
@@ -118,12 +117,16 @@ export const LukeChatbot = () => {
                     const contactJson = data.content.substring(startIndex, endIndex).trim();
                     const contactData = JSON.parse(contactJson);
                     
-                    console.log(`[Frontend] 📋 Données extraites:`, contactData);
-                    
                     // Nettoyer le contenu pour l'affichage (retirer les marqueurs)
                     cleanContent = data.content.substring(0, data.content.indexOf(contactMarkerStart)).trim();
-                    
-                    // Envoyer les données à l'API Slack (en arrière-plan, non bloquant)
+
+                    // Envoyer le lead (HubSpot et/ou Slack). Si rien ne l'a reçu, on le dit
+                    // au visiteur plutôt que de le perdre en silence.
+                    const leadNotSaved = () => setMessages(prev => [...prev, {
+                        id: (Date.now() + 2).toString(),
+                        role: 'assistant',
+                        content: "Oups, je n'ai pas réussi à transmettre tes coordonnées. Écris directement à Rafik depuis la [page contact](/fr/contact), il te répondra vite."
+                    }]);
                     fetch('/api/luke-contact', {
                         method: 'POST',
                         headers: {
@@ -139,17 +142,11 @@ export const LukeChatbot = () => {
                             }))
                         }),
                     })
-                    .then(response => response.json())
+                    .then(response => response.json().catch(() => ({})))
                     .then(result => {
-                        if (result.success) {
-                            console.log(`[Frontend] ✅ Notification Slack envoyée:`, result.requestId);
-                        } else {
-                            console.warn(`[Frontend] ⚠️ Notification Slack non envoyée (normal si SLACK_WEBHOOK_URL non configurée):`, result);
-                        }
+                        if (!result.success) leadNotSaved();
                     })
-                    .catch(error => {
-                        console.warn(`[Frontend] ⚠️ Impossible d'envoyer vers Slack (normal si non configuré):`, error);
-                    });
+                    .catch(() => leadNotSaved());
                     
                 } catch (error) {
                     console.error(`[Frontend] ❌ Erreur lors de l'extraction des données de contact:`, error);
@@ -187,7 +184,7 @@ export const LukeChatbot = () => {
             <button
                 onClick={toggleChatbot}
                 className={cn(
-                    "fixed bottom-8 right-8 z-50 p-4 rounded-full shadow-lg transition-all duration-300 hover:scale-110",
+                    "fixed bottom-8 right-8 z-[60] p-4 rounded-full shadow-lg transition-all duration-300 hover:scale-110",
                     isOpen ? "opacity-0 pointer-events-none scale-0" : "bg-[#ff7a59] hover:bg-[#ff7a59]/90 opacity-100 scale-100"
                 )}
             >
@@ -197,8 +194,8 @@ export const LukeChatbot = () => {
             {/* Chat Interface */}
             <div
                 className={cn(
-                    "fixed top-0 right-0 h-full bg-background border-l shadow-2xl transition-all duration-500 ease-in-out z-40 flex flex-col",
-                    isOpen ? "translate-x-0 w-[400px]" : "translate-x-full w-[400px]"
+                    "fixed top-0 right-0 h-full bg-background border-l shadow-2xl transition-all duration-500 ease-in-out z-[60] flex flex-col",
+                    isOpen ? "translate-x-0 w-full md:w-[400px]" : "translate-x-full w-full md:w-[400px]"
                 )}
             >
                 {/* Header */}
@@ -206,10 +203,10 @@ export const LukeChatbot = () => {
                     {/* Close Button - Top Left */}
                     <button
                         onClick={() => setIsOpen(false)}
-                        className="absolute top-4 left-4 p-1 rounded-full hover:bg-black/5 transition-colors"
+                        className="absolute top-4 left-4 p-2.5 rounded-full bg-white shadow-lg hover:bg-gray-100 transition-colors z-[70] border border-gray-200"
                         aria-label="Fermer"
                     >
-                        <X className="w-4 h-4 text-muted-foreground" />
+                        <X className="w-6 h-6 text-gray-900 stroke-[2.5]" />
                     </button>
 
                     <div className="flex flex-col items-center justify-center mt-2">

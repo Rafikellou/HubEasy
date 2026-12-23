@@ -14,8 +14,8 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/', '/admin/', '/_next/', '/private/', '/_vercel/'],
       }
     ],
-    sitemap: 'https://hubeasy.fr/sitemap.xml',
-    host: 'https://hubeasy.fr',
+    sitemap: 'https://www.hubeasy.fr/sitemap.xml',
+    host: 'https://www.hubeasy.fr',
   }
 }
 

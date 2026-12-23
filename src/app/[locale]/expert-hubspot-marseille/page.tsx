@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     description: 'Expert HubSpot certifié à Marseille. Consultant HubSpot pour entreprises marseillaises avec expertise en stratégie, optimisation et accompagnement HubSpot.',
   },
   alternates: {
-    canonical: 'https://hubeasy.fr/fr/expert-hubspot-marseille',
+    canonical: 'https://www.hubeasy.fr/fr/expert-hubspot-marseille',
   },
 };
 
@@ -68,8 +68,8 @@ export default async function ExpertHubSpotMarseillePage({ params }: { params: {
     '@type': 'ProfessionalService',
     name: 'HubEasy - Expert HubSpot Marseille',
     description: 'Expert HubSpot certifié à Marseille. Consultant HubSpot pour entreprises marseillaises avec expertise en stratégie, optimisation et accompagnement HubSpot.',
-    url: 'https://hubeasy.fr/expert-hubspot-marseille',
-    logo: 'https://hubeasy.fr/images/logo-hubeasy.png',
+    url: 'https://www.hubeasy.fr/expert-hubspot-marseille',
+    logo: 'https://www.hubeasy.fr/images/logo-hubeasy.png',
     address: {
       '@type': 'PostalAddress',
       streetAddress: '6 Rue d\'Armaillé',

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     description: 'Agence HubSpot certifiée en France. Intégrateur HubSpot expert pour PME/ETI B2B. Partenaire officiel avec expertise reconnue.',
   },
   alternates: {
-    canonical: 'https://hubeasy.fr/fr/agence-hubspot',
+    canonical: 'https://www.hubeasy.fr/fr/agence-hubspot',
   },
 };
 
@@ -54,8 +54,8 @@ export default async function NotreMethodePage({ params }: { params: { locale: s
     '@type': 'ProfessionalService',
     name: 'HubEasy - Agence HubSpot France',
     description: 'Agence HubSpot certifiée et partenaire officiel spécialisée dans l\'intégration, migration et optimisation HubSpot pour PME/ETI B2B en France.',
-    url: 'https://hubeasy.fr/agence-hubspot',
-    logo: 'https://hubeasy.fr/images/logo-hubeasy.png',
+    url: 'https://www.hubeasy.fr/agence-hubspot',
+    logo: 'https://www.hubeasy.fr/images/logo-hubeasy.png',
     address: {
       '@type': 'PostalAddress',
       streetAddress: '6 Rue d\'Armaillé',
