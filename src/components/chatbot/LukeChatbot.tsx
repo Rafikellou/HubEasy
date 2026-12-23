@@ -19,7 +19,7 @@ export const LukeChatbot = () => {
         {
             id: '1',
             role: 'assistant',
-            content: "Salut ! Je suis Luke, ton assistant sur tout ce qui concerne la Data et le CRM, spécialement Hubspot.\n\nJ'imagine que si tu es ici, c'est parce que tu as des soucis avec tes process Marketing/ Sales ?\n\nTu veux que je te montre ce que d'autres clients ont eu comme problème avant toi ?"
+            content: "Bonjour ! Je suis Luke, l'agent IA de HubEasy. Je réponds à vos questions sur les agents IA, le CRM et vos données.\n\nSi vous êtes ici, c'est peut-être que vos outils ne se parlent pas, ou qu'un projet IA tarde à donner des résultats ?\n\nVoulez-vous que je vous montre les problèmes que nous avons réglés pour d'autres clients ?"
         }
     ]);
     const [input, setInput] = useState('');
@@ -125,7 +125,7 @@ export const LukeChatbot = () => {
                     const leadNotSaved = () => setMessages(prev => [...prev, {
                         id: (Date.now() + 2).toString(),
                         role: 'assistant',
-                        content: "Oups, je n'ai pas réussi à transmettre tes coordonnées. Écris directement à Rafik depuis la [page contact](/fr/contact), il te répondra vite."
+                        content: "Je n'ai pas réussi à transmettre vos coordonnées. Vous pouvez écrire directement à Rafik depuis la [page contact](/fr/contact) : il vous répondra rapidement."
                     }]);
                     fetch('/api/luke-contact', {
                         method: 'POST',
@@ -169,7 +169,7 @@ export const LukeChatbot = () => {
             const errorMessage: Message = {
                 id: (Date.now() + 1).toString(),
                 role: 'assistant',
-                content: `Désolé, impossible de me connecter au serveur. ${error instanceof Error ? `Erreur: ${error.message}` : 'Erreur réseau.'}`
+                content: "Désolé, je n'arrive pas à me connecter. Vérifiez votre connexion et réessayez dans un instant."
             };
             setMessages(prev => [...prev, errorMessage]);
         } finally {
@@ -270,7 +270,7 @@ export const LukeChatbot = () => {
                             type="text"
                             value={input}
                             onChange={(e) => setInput(e.target.value)}
-                            placeholder="Pose ta question..."
+                            placeholder="Posez votre question…"
                             className="flex-1 px-4 py-2 rounded-full border bg-muted/50 focus:outline-none focus:ring-2 focus:ring-[#ff7a59]/20"
                         />
                         <button

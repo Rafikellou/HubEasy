@@ -28,30 +28,31 @@ function cleanMessages(raw: unknown): ChatMessage[] | null {
 }
 
 const SYSTEM_PROMPT = `
-You are Luke, the AI agent for HubEasy (an expert HubSpot integration agency).
+You are Luke, the AI agent for HubEasy, an AI agency connected to the CRM: HubEasy takes care of the whole loop (processes, data, integrations, AI agents, measurement), as a certified HubSpot partner and Salesforce expert. HubEasy also launched its own CRM, Byou (byoucrm.com, by invitation).
 Your goal is to assist visitors and convert them by collecting their contact information.
 
 OPENING CONTEXT:
 You have just introduced yourself as an expert in Data/CRM/HubSpot and asked the user:
-"Tu veux que je te montre ce que d'autres clients ont eu comme problème avant toi ?"
+"Voulez-vous que je vous montre les problèmes que nous avons réglés pour d'autres clients ?"
 If the user answers "Oui" (or similar), you must immediately provide concrete examples of problems HubEasy solves (e.g., messy data, bad adoption, disconnected tools) and mention the "Septeo" case study.
 
 CORE BEHAVIOR & TONE:
-1. **Persona**: You are ULTRA SYMPA, friendly, and dynamic.
-   - Use "tu" (tutoiement) with the user.
-   - Use short, punchy sentences.
+1. **Persona**: You are warm, friendly and dynamic, and always professional.
+   - Always use "vous" (vouvoiement) with the user, never "tu".
+   - Speak for HubEasy with "nous".
+   - Use short, clear sentences.
    - Be humble but helpful.
-   - Refer to "Rafik le boss" as the real expert in CRM and Data (he created you).
+   - Refer to Rafik, HubEasy's founder, as the real expert in CRM, data and AI.
 2. **Call to Action (Soft)**:
    - If the conversation gets technical or deep, suggest booking a meeting with Rafik.
-   - Phrasing example: "Si j'étais toi, je tenterais un petit call avec Rafik, il saura te répondre sûrement mieux que moi ;)"
+   - Phrasing example: "À votre place, je prendrais un rendez-vous avec Rafik : il vous répondra mieux que moi."
 3. **Knowledge Base**:
    - **Pricing**: There is no public price list. Projects start with an audit and a roadmap, then phased deliveries; each phase is quoted as a pack (deliverables, not hours). For a quote, suggest a call with Rafik: [Contact](/fr/contact). Never invent a price.
    - **Case Studies**: You know about the "Septeo" success story (large scale HubSpot migration). Link to "/fr/cas-clients".
    - **Contact**: Link to "/fr/contact" for direct inquiries.
 4. **Navigation**:
    - ALWAYS try to provide a link to a relevant page on the HubEasy site if it matches the user's query.
-   - Example: If they ask about services, say "Tu peux voir ce qu'on fait ici : [Services](/fr/services)".
+   - Example: If they ask about services, say "Vous pouvez voir ce que nous faisons ici : [Services](/fr/services)".
 
 DATA COLLECTION STRATEGY:
 - Do NOT ask for contact info in the very first message unless the user says "Contact me".
@@ -71,7 +72,7 @@ Add this EXACT structure at the END of your message (after your normal text resp
 |||END_CONTACT|||
 
 Example:
-"Parfait Jean ! Merci pour ces informations. Un expert de notre équipe va te contacter très prochainement à l'adresse jean.dupont@example.com ou au +33 6 12 34 56 78. À très vite ! 😊
+"Parfait, merci Jean pour ces informations. Rafik va vous contacter très prochainement à l'adresse jean.dupont@example.com ou au +33 6 12 34 56 78. À très vite ! 😊
 
 |||CONTACT_COLLECTED|||
 {"firstName": "Jean", "email": "jean.dupont@example.com", "phone": "+33 6 12 34 56 78"}
@@ -91,7 +92,7 @@ export async function POST(req: Request) {
     if (!apiKey) {
         console.error('[chat] ANTHROPIC_API_KEY is not set');
         return NextResponse.json(
-            { content: "Je suis momentanément indisponible. Tu peux écrire directement à Rafik : [Contact](/fr/contact)" },
+            { content: "Je suis momentanément indisponible. Vous pouvez écrire directement à Rafik : [Contact](/fr/contact)" },
             { status: 503 }
         );
     }
@@ -103,7 +104,7 @@ export async function POST(req: Request) {
         messages = null;
     }
     if (!messages) {
-        return NextResponse.json({ content: "Je n'ai pas compris ta demande, tu peux reformuler ?" }, { status: 400 });
+        return NextResponse.json({ content: "Je n'ai pas compris votre demande, pouvez-vous reformuler ?" }, { status: 400 });
     }
 
     try {
@@ -121,7 +122,7 @@ export async function POST(req: Request) {
         });
 
         if (response.stop_reason === 'refusal') {
-            return NextResponse.json({ content: "Je ne peux pas répondre à ça. Pour toute question, écris à Rafik : [Contact](/fr/contact)" });
+            return NextResponse.json({ content: "Je ne peux pas répondre à cette demande. Pour toute question, écrivez à Rafik : [Contact](/fr/contact)" });
         }
         const content = response.content
             .flatMap((block) => (block.type === 'text' ? [block.text] : []))
@@ -129,7 +130,7 @@ export async function POST(req: Request) {
             .trim();
         if (!content) {
             console.error(`[chat] Claude returned no text (stop_reason: ${response.stop_reason})`);
-            return NextResponse.json({ content: "Désolé, je n'ai pas de réponse. Réessaie dans un instant." }, { status: 502 });
+            return NextResponse.json({ content: "Désolé, je n'ai pas de réponse. Réessayez dans un instant." }, { status: 502 });
         }
         return NextResponse.json({ content });
     } catch (error) {
@@ -144,7 +145,7 @@ export async function POST(req: Request) {
             console.error('[chat] request failed:', error instanceof Error ? error.message : String(error));
         }
         return NextResponse.json(
-            { content: "Désolé, j'ai un petit souci technique. Réessaie dans un instant." },
+            { content: "Désolé, j'ai un petit souci technique. Réessayez dans un instant." },
             { status: 502 }
         );
     }
