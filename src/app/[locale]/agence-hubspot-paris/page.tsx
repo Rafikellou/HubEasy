@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     description: 'Agence HubSpot certifiée à Paris. Intégrateur HubSpot expert pour entreprises parisiennes avec expertise intégration, migration et optimisation HubSpot.',
   },
   alternates: {
-    canonical: 'https://hubeasy.fr/fr/agence-hubspot-paris',
+    canonical: 'https://www.hubeasy.fr/fr/agence-hubspot-paris',
   },
 };
 
@@ -131,8 +131,8 @@ export default async function AgenceHubSpotParisPage({ params }: { params: { loc
     '@type': 'LocalBusiness',
     name: 'HubEasy - Agence HubSpot Paris',
     description: 'Agence HubSpot certifiée à Paris. Intégrateur HubSpot expert pour entreprises parisiennes avec expertise intégration, migration et optimisation HubSpot.',
-    url: 'https://hubeasy.fr/agence-hubspot-paris',
-    logo: 'https://hubeasy.fr/images/logo-hubeasy.png',
+    url: 'https://www.hubeasy.fr/agence-hubspot-paris',
+    logo: 'https://www.hubeasy.fr/images/logo-hubeasy.png',
     address: {
       '@type': 'PostalAddress',
       streetAddress: '6 Rue d\'Armaillé',

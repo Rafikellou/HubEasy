@@ -59,7 +59,6 @@ export const LukeChatbot = () => {
 
         const requestTimestamp = new Date().toISOString();
         console.log(`[${requestTimestamp}] 🚀 Frontend - Envoi message à Luke`);
-        console.log(`[Frontend] Message utilisateur:`, userMessage.content);
         console.log(`[Frontend] Nombre total de messages:`, messages.length + 1);
 
         try {
@@ -118,12 +117,16 @@ export const LukeChatbot = () => {
                     const contactJson = data.content.substring(startIndex, endIndex).trim();
                     const contactData = JSON.parse(contactJson);
                     
-                    console.log(`[Frontend] 📋 Données extraites:`, contactData);
-                    
                     // Nettoyer le contenu pour l'affichage (retirer les marqueurs)
                     cleanContent = data.content.substring(0, data.content.indexOf(contactMarkerStart)).trim();
-                    
-                    // Envoyer les données à l'API Slack (en arrière-plan, non bloquant)
+
+                    // Envoyer le lead (HubSpot et/ou Slack). Si rien ne l'a reçu, on le dit
+                    // au visiteur plutôt que de le perdre en silence.
+                    const leadNotSaved = () => setMessages(prev => [...prev, {
+                        id: (Date.now() + 2).toString(),
+                        role: 'assistant',
+                        content: "Oups, je n'ai pas réussi à transmettre tes coordonnées. Écris directement à Rafik depuis la [page contact](/fr/contact), il te répondra vite."
+                    }]);
                     fetch('/api/luke-contact', {
                         method: 'POST',
                         headers: {
@@ -139,17 +142,11 @@ export const LukeChatbot = () => {
                             }))
                         }),
                     })
-                    .then(response => response.json())
+                    .then(response => response.json().catch(() => ({})))
                     .then(result => {
-                        if (result.success) {
-                            console.log(`[Frontend] ✅ Notification Slack envoyée:`, result.requestId);
-                        } else {
-                            console.warn(`[Frontend] ⚠️ Notification Slack non envoyée (normal si SLACK_WEBHOOK_URL non configurée):`, result);
-                        }
+                        if (!result.success) leadNotSaved();
                     })
-                    .catch(error => {
-                        console.warn(`[Frontend] ⚠️ Impossible d'envoyer vers Slack (normal si non configuré):`, error);
-                    });
+                    .catch(() => leadNotSaved());
                     
                 } catch (error) {
                     console.error(`[Frontend] ❌ Erreur lors de l'extraction des données de contact:`, error);

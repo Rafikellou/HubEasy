@@ -15,6 +15,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.hubeasy.fr'),
   title: 'HubEasy - Agence HubSpot | Intégrateur & Partenaire HubSpot Certifié',
   description: 'Agence HubSpot certifiée spécialisée dans l\'intégration, migration et optimisation HubSpot pour PME/ETI B2B. Partenaire HubSpot officiel avec expertise technique.',
   keywords: 'agence HubSpot, intégrateur HubSpot, partenaire HubSpot, intégration HubSpot, migration HubSpot, CRM HubSpot, marketing automation HubSpot, PME, ETI, B2B, certification HubSpot',
@@ -32,8 +33,10 @@ export const metadata: Metadata = {
     title: 'HubEasy - Agence HubSpot | Intégrateur & Partenaire HubSpot Certifié',
     description: 'Agence HubSpot certifiée spécialisée dans l\'intégration, migration et optimisation HubSpot pour PME/ETI B2B.',
   },
+  // './' resolves to each page's own path (on metadataBase). A fixed URL here made
+  // every page without its own metadata declare the home page as its canonical.
   alternates: {
-    canonical: 'https://hubeasy.fr',
+    canonical: './',
   },
 };
 

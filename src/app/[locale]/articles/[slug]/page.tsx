@@ -1154,12 +1154,12 @@ export async function generateMetadata({ params }: { params: { locale: string; s
   }
   
   // Résoudre l'URL de l'image pour Open Graph
-  let ogImageUrl: string = 'https://hubeasy.fr/images/hero-photo-hubeasy.jpg';
+  let ogImageUrl: string = 'https://www.hubeasy.fr/images/hero-photo-hubeasy.jpg';
   
   if (article.image && article.image.startsWith('http')) {
     ogImageUrl = article.image;
   } else if (article.image && article.image.startsWith('/')) {
-    ogImageUrl = `https://hubeasy.fr${article.image}`;
+    ogImageUrl = `https://www.hubeasy.fr${article.image}`;
   } else if (article.searchTerm) {
     ogImageUrl = `https://source.unsplash.com/featured/1200x630?${encodeURIComponent(article.searchTerm)}`;
   }
@@ -1173,7 +1173,7 @@ export async function generateMetadata({ params }: { params: { locale: string; s
       type: 'article',
       publishedTime: article.date,
       authors: [article.author],
-      url: `https://hubeasy.fr/${params.locale}/articles/${article.slug}`,
+      url: `https://www.hubeasy.fr/${params.locale}/articles/${article.slug}`,
       siteName: 'HubEasy',
       images: [
         {

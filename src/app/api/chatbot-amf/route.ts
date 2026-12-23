@@ -1,9 +1,49 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { guard, cleanString, escapeHtml } from '@/lib/api-guard';
+
+// Zapier "catch hook" URL, kept out of the code: anyone holding it can post to the Zap.
+const WEBHOOK_URL = process.env.AMF_ZAPIER_WEBHOOK_URL;
+
+/** Keeps only known-shaped answers: string or array of strings, bounded in size. */
+function cleanAnswers(raw: unknown): Record<string, string | string[]> | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const out: Record<string, string | string[]> = {};
+  for (const [key, value] of Object.entries(raw).slice(0, 40)) {
+    if (!/^[a-z_]{1,40}$/.test(key)) continue;
+    if (Array.isArray(value)) {
+      const items = value.map((v) => cleanString(v, 300)).filter((v): v is string => !!v).slice(0, 20);
+      if (items.length) out[key] = items;
+    } else {
+      const v = cleanString(value, 2000);
+      if (v) out[key] = v;
+    }
+  }
+  return Object.keys(out).length ? out : null;
+}
 
 export async function POST(request: NextRequest) {
+  const blocked = guard(request, { name: 'amf', limit: 5, maxBodyBytes: 50_000 });
+  if (blocked) return blocked;
+
+  if (!WEBHOOK_URL) {
+    console.error('[chatbot-amf] AMF_ZAPIER_WEBHOOK_URL is not set');
+    return NextResponse.json(
+      { success: false, message: "Le questionnaire est momentanément indisponible." },
+      { status: 503 }
+    );
+  }
+
   try {
     const body = await request.json();
-    const { answers, contactInfo } = body;
+    const answers = cleanAnswers(body?.answers);
+    if (!answers) {
+      return NextResponse.json({ success: false, message: 'Réponses manquantes' }, { status: 400 });
+    }
+    const contactInfo = {
+      name: cleanString(body?.contactInfo?.name, 200),
+      email: cleanString(body?.contactInfo?.email, 200),
+      company: cleanString(body?.contactInfo?.company, 200),
+    };
 
     // Formatage des réponses pour le webhook
     const questionLabels: Record<string, string> = {
@@ -53,7 +93,7 @@ export async function POST(request: NextRequest) {
         .map(([key, value]) => {
           const question = questionLabels[key] || key;
           const formattedValue = Array.isArray(value) ? value.join(', ') : value;
-          return `<p><strong>${question}:</strong><br/>${formattedValue}</p>`;
+          return `<p><strong>${escapeHtml(question)}:</strong><br/>${escapeHtml(formattedValue)}</p>`;
         })
         .join('\n');
     };
@@ -101,7 +141,7 @@ export async function POST(request: NextRequest) {
     };
 
     // Envoi vers le webhook Zapier
-    const webhookResponse = await fetch('https://hooks.zapier.com/hooks/catch/20700821/u1jy1rw/', {
+    const webhookResponse = await fetch(WEBHOOK_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -113,13 +153,9 @@ export async function POST(request: NextRequest) {
       throw new Error(`Webhook error: ${webhookResponse.status}`);
     }
 
-    const webhookResult = await webhookResponse.json();
-    console.log('Webhook response:', webhookResult);
-
-    return NextResponse.json({ 
-      success: true, 
+    return NextResponse.json({
+      success: true,
       message: 'Données envoyées avec succès',
-      webhookId: webhookResult.id 
     });
 
   } catch (error) {

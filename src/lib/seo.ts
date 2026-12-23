@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 
 export const defaultMetadata: Metadata = {
-  metadataBase: new URL('https://hubeasy.fr'),
+  metadataBase: new URL('https://www.hubeasy.fr'),
   title: {
     default: 'HubEasy - Agence HubSpot | Intégrateur & Partenaire HubSpot Certifié',
     template: '%s | HubEasy - Agence HubSpot Certifiée'
@@ -38,7 +38,7 @@ export const defaultMetadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
-    url: 'https://hubeasy.fr',
+    url: 'https://www.hubeasy.fr',
     siteName: 'HubEasy',
     title: 'HubEasy - Agence HubSpot France | Intégrateur & Expert HubSpot Certifié',
     description: 'Agence HubSpot certifiée en France. Intégrateur HubSpot expert pour PME/ETI B2B. Partenaire officiel avec expertise intégration, migration et optimisation HubSpot.',
@@ -75,10 +75,10 @@ export const defaultMetadata: Metadata = {
     yahoo: 'your-yahoo-verification-code',
   },
   alternates: {
-    canonical: 'https://hubeasy.fr',
+    canonical: 'https://www.hubeasy.fr',
     languages: {
-      'fr-FR': 'https://hubeasy.fr/fr',
-      'en-US': 'https://hubeasy.fr/en',
+      'fr-FR': 'https://www.hubeasy.fr/fr',
+      'en-US': 'https://www.hubeasy.fr/en',
     },
   },
 }
@@ -102,8 +102,8 @@ export function generatePageMetadata({
 }): Metadata {
   // Construire l'URL canonique complète
   const fullCanonical = canonical 
-    ? (canonical.startsWith('http') ? canonical : `https://hubeasy.fr/${locale}${canonical.startsWith('/') ? canonical : '/' + canonical}`)
-    : `https://hubeasy.fr/${locale}`;
+    ? (canonical.startsWith('http') ? canonical : `https://www.hubeasy.fr/${locale}${canonical.startsWith('/') ? canonical : '/' + canonical}`)
+    : `https://www.hubeasy.fr/${locale}`;
 
   return {
     ...defaultMetadata,

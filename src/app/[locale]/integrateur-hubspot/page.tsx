@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     description: 'Intégrateur HubSpot certifié en France. Expert technique en intégration, migration et optimisation HubSpot pour PME/ETI B2B.',
   },
   alternates: {
-    canonical: 'https://hubeasy.fr/fr/integrateur-hubspot',
+    canonical: 'https://www.hubeasy.fr/fr/integrateur-hubspot',
   },
 };
 
@@ -78,8 +78,8 @@ export default async function IntegrateurHubSpotPage({ params }: { params: { loc
     '@type': 'ProfessionalService',
     name: 'HubEasy - Intégrateur HubSpot',
     description: 'Intégrateur HubSpot certifié et partenaire officiel spécialisé dans l\'intégration, migration et optimisation HubSpot.',
-    url: 'https://hubeasy.fr/integrateur-hubspot',
-    logo: 'https://hubeasy.fr/images/logo-hubeasy.png',
+    url: 'https://www.hubeasy.fr/integrateur-hubspot',
+    logo: 'https://www.hubeasy.fr/images/logo-hubeasy.png',
     address: {
       '@type': 'PostalAddress',
       streetAddress: '6 Rue d\'Armaillé',
