@@ -214,7 +214,7 @@ export const LukeChatbot = () => {
                             <span className="text-white font-bold text-xl">L</span>
                         </div>
                         <h3 className="font-bold text-lg">Luke</h3>
-                        <p className="text-xs text-muted-foreground">Agent IA Hubeasy</p>
+                        <p className="text-xs text-muted-foreground">Agent IA HubEasy</p>
                     </div>
                 </div>
 
