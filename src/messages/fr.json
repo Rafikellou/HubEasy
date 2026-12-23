@@ -1,7 +1,7 @@
 {
   "Header": {
     "integrations": "Intégrations",
-    "pricing": "Tarifs",
+    "pricing": "Cas clients",
     "agency": "L'agence",
     "agency_our_mission": "Notre vocation",
     "agency_method": "Notre méthode",
@@ -46,9 +46,9 @@
     "strength_3_title": "Notre agilité",
     "strength_3_desc": "Pour livrer des projets ultra fluides.",
     "services_more": "En savoir plus sur nos services",
-    "pricing_title": "Nos tarifs",
-    "pricing_subtitle": "Des packs simples, sans surprise. Pas d’heures facturées, pas de coûts cachés. Toujours basés sur le résultat.",
-    "pricing_cta": "Voir nos offres",
+    "pricing_title": "Comment on travaille",
+    "pricing_subtitle": "Tout commence par un audit et une feuille de route. On livre ensuite par phases, avec un devis par phase : vous payez des livrables, pas des heures.",
+    "pricing_cta": "Parler de votre projet",
     "final_title": "Prêt à simplifier HubSpot ?",
     "final_subtitle": "Vous venez d’acheter HubSpot ? Assurez-vous qu’il fonctionne simplement.",
     "final_cta": "Planifier un appel",
@@ -214,7 +214,7 @@
     "cta_title_part2": "commencer",
     "cta_subtitle": "Discutons de vos besoins et créons ensemble la solution HubSpot parfaite pour votre entreprise.",
     "cta_primary": "Planifier un appel",
-    "cta_secondary": "Voir nos tarifs"
+    "cta_secondary": "Voir nos cas clients"
   },
   "ClientCases": {
     "hero_alt": "Client satisfait, succès projet HubSpot",
@@ -314,7 +314,7 @@
     "hero_title_highlight": "HubSpot",
     "hero_subtitle": "Agence HubSpot certifiée et partenaire officiel. Implémentations, migrations et intégrations HubSpot. Simple, propre, mesurable.",
     "hero_cta1": "Discuter de mon projet",
-    "hero_cta2": "Voir les offres",
+    "hero_cta2": "Voir nos cas clients",
     "why_title": "Pourquoi HubEasy ?",
     "why_subtitle": "Nous allons au bout du bout pour rendre HubSpot réellement utile à vos équipes. De A à Z : cadrage, exécution, adoption.",
     "benefit1_title": "Déploiements rapides",
@@ -519,7 +519,7 @@
     "final_title": "Prêt à automatiser votre croissance ?",
     "final_subtitle": "Parlons de vos processus et de vos données : nous vous dirons où un agent IA peut vraiment vous faire gagner du temps.",
     "final_cta1": "Demander une démo gratuite",
-    "final_cta2": "Voir les tarifs"
+    "final_cta2": "Voir nos cas clients"
   },
   "HubEasySport": {
     "hero_img_alt": "Équipe sportive célébrant une victoire",

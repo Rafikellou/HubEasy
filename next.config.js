@@ -8,6 +8,17 @@ const nextConfig = {
   generateEtags: true,
   poweredByHeader: false,
   compress: true,
+  // Removed pages (Dec 2026): English version, pricing and sport. Permanent redirects keep their links and SEO.
+  async redirects() {
+    return [
+      { source: '/en', destination: '/fr', permanent: true },
+      { source: '/en/:path*', destination: '/fr/:path*', permanent: true },
+      { source: '/tarifs', destination: '/fr/services', permanent: true },
+      { source: '/fr/tarifs', destination: '/fr/services', permanent: true },
+      { source: '/hubeasy-sport', destination: '/fr', permanent: true },
+      { source: '/fr/hubeasy-sport', destination: '/fr', permanent: true },
+    ];
+  },
   images: {
     remotePatterns: [
       {

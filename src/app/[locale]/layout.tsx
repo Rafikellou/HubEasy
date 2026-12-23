@@ -24,10 +24,7 @@ export default async function LocaleLayout({children, params}: {children: ReactN
 
 // The English version is being retired (most of its articles are in French anyway):
 // keep it reachable but out of search results.
-export function generateMetadata({params}: {params: {locale: string}}): Metadata {
-  return params.locale === 'en' ? {robots: {index: false, follow: true}} : {};
-}
 
 export function generateStaticParams() {
-  return [{ locale: 'fr' }, { locale: 'en' }];
+  return [{ locale: 'fr' }];
 }

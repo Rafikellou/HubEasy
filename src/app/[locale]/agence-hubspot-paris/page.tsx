@@ -36,7 +36,7 @@ export default async function AgenceHubSpotParisPage({ params }: { params: { loc
       heroTitle: "Agence HubSpot Paris",
       heroSubtitle: "Intégrateur HubSpot expert pour entreprises parisiennes. Partenaire officiel avec expertise intégration, migration et optimisation HubSpot pour PME/ETI B2B.",
       cta1: "Demander un devis",
-      cta2: "Voir nos tarifs",
+      cta2: "Voir nos cas clients",
       sectionTitle: "HubEasy à Paris",
       sectionSubtitle: "Votre agence HubSpot de proximité dans la capitale",
       advantagesTitle: "Pourquoi Choisir une Agence HubSpot à Paris ?",
@@ -81,7 +81,7 @@ export default async function AgenceHubSpotParisPage({ params }: { params: { loc
       heroTitle: "HubSpot Agency Paris",
       heroSubtitle: "HubSpot integrator expert for Parisian companies. Official partner with expertise in HubSpot integration, migration and optimization for B2B SMEs/ETIs.",
       cta1: "Request a quote",
-      cta2: "View our pricing",
+      cta2: "See our client cases",
       sectionTitle: "HubEasy in Paris",
       sectionSubtitle: "Your local HubSpot agency in the capital",
       advantagesTitle: "Why Choose a HubSpot Agency in Paris?",
@@ -224,7 +224,7 @@ export default async function AgenceHubSpotParisPage({ params }: { params: { loc
                   {currentContent.cta1}
                 </Button>
               </Link>
-              <Link href={`/${params.locale}/tarifs`}>
+              <Link href={`/${params.locale}/cas-clients`}>
                 <Button variant="outline" className="bg-white/20 backdrop-blur-sm border-2 border-white text-white hover:bg-white hover:text-gray-900 font-light px-10 py-5 rounded-full text-lg transition-all duration-300">
                   {currentContent.cta2}
                 </Button>
