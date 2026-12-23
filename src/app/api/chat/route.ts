@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
+import Anthropic from '@anthropic-ai/sdk';
 import { guard } from '@/lib/api-guard';
 
-// Set OPENAI_MODEL in Vercel to move Luke to a newer model without a code change.
-const MODEL = process.env.OPENAI_MODEL || 'gpt-3.5-turbo';
+// Set ANTHROPIC_MODEL in Vercel to change Luke's model without a code change.
+const MODEL = process.env.ANTHROPIC_MODEL || 'claude-opus-5-6';
 const MAX_MESSAGES = 20;
 const MAX_MESSAGE_CHARS = 2000;
 
@@ -20,6 +21,8 @@ function cleanMessages(raw: unknown): ChatMessage[] | null {
             !!m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim() !== '')
         .slice(-MAX_MESSAGES)
         .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_MESSAGE_CHARS) }));
+    // The conversation sent to Claude must start with the visitor: drop Luke's greeting(s).
+    while (messages.length && messages[0].role === 'assistant') messages.shift();
     if (!messages.length || messages[messages.length - 1].role !== 'user') return null;
     return messages;
 }
@@ -84,9 +87,9 @@ export async function POST(req: Request) {
     const blocked = guard(req, { name: 'chat', limit: 20, maxBodyBytes: 60_000 });
     if (blocked) return blocked;
 
-    const apiKey = process.env.OPENAI_API_KEY;
+    const apiKey = process.env.ANTHROPIC_API_KEY;
     if (!apiKey) {
-        console.error('[chat] OPENAI_API_KEY is not set');
+        console.error('[chat] ANTHROPIC_API_KEY is not set');
         return NextResponse.json(
             { content: "Je suis momentanément indisponible. Tu peux écrire directement à Rafik : [Contact](/fr/contact)" },
             { status: 503 }
@@ -104,41 +107,45 @@ export async function POST(req: Request) {
     }
 
     try {
-        const response = await fetch('https://api.openai.com/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${apiKey}`,
-            },
-            body: JSON.stringify({
-                model: MODEL,
-                messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...messages],
-                temperature: 0.7,
-                max_tokens: 500,
-            }),
+        const client = new Anthropic({ apiKey });
+        const response = await client.beta.messages.create({
+            model: MODEL,
+            max_tokens: 16000,
+            // Chat replies: low effort keeps Luke fast; thinking stays adaptive (the default).
+            output_config: { effort: 'low' },
+            // If Claude declines a message, the API retries it on a fallback model in the same call.
+            betas: ['server-side-fallback-2026-07-01'],
+            fallbacks: 'default',
+            system: SYSTEM_PROMPT,
+            messages,
         });
 
-        if (!response.ok) {
-            // Log the provider's error server-side only: it can contain account details.
-            console.error(`[chat] OpenAI error ${response.status}: ${(await response.text()).slice(0, 500)}`);
-            return NextResponse.json(
-                { content: "Désolé, j'ai un petit souci technique. Réessaie dans un instant." },
-                { status: 502 }
-            );
+        if (response.stop_reason === 'refusal') {
+            return NextResponse.json({ content: "Je ne peux pas répondre à ça. Pour toute question, écris à Rafik : [Contact](/fr/contact)" });
         }
-
-        const data = await response.json();
-        const content = data?.choices?.[0]?.message?.content;
-        if (typeof content !== 'string') {
-            console.error('[chat] OpenAI returned no message content');
+        const content = response.content
+            .flatMap((block) => (block.type === 'text' ? [block.text] : []))
+            .join('')
+            .trim();
+        if (!content) {
+            console.error(`[chat] Claude returned no text (stop_reason: ${response.stop_reason})`);
             return NextResponse.json({ content: "Désolé, je n'ai pas de réponse. Réessaie dans un instant." }, { status: 502 });
         }
         return NextResponse.json({ content });
     } catch (error) {
-        console.error('[chat] request failed:', error instanceof Error ? error.message : String(error));
+        // Log the provider's error server-side only: it can contain account details.
+        if (error instanceof Anthropic.AuthenticationError) {
+            console.error('[chat] Anthropic rejected ANTHROPIC_API_KEY (401)');
+        } else if (error instanceof Anthropic.RateLimitError) {
+            console.error('[chat] Anthropic rate limit (429)');
+        } else if (error instanceof Anthropic.APIError) {
+            console.error(`[chat] Anthropic error ${error.status}: ${error.message.slice(0, 500)}`);
+        } else {
+            console.error('[chat] request failed:', error instanceof Error ? error.message : String(error));
+        }
         return NextResponse.json(
-            { content: "Désolé, j'ai rencontré une erreur momentanée. Réessaie dans un instant." },
-            { status: 500 }
+            { content: "Désolé, j'ai un petit souci technique. Réessaie dans un instant." },
+            { status: 502 }
         );
     }
 }
