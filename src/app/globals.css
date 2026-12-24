@@ -128,6 +128,12 @@
 }
 .pop-in { animation: pop-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(0.25em); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.word-in { animation: word-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
 @keyframes blink { 50% { opacity: 0; } }
 .caret::after {
   content: '';

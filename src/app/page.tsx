@@ -189,14 +189,19 @@ export default function HomePage() {
             <span aria-hidden className="text-muted">→</span>
           </a>
 
-          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-[1.45fr_1fr]">
+          <Eyebrow>Agence IA connectée au CRM · Partenaire HubSpot</Eyebrow>
+          {/* Hero title: the method in its order. The full tagline stays just below and in the page metadata. */}
+          <h1 className="mb-10 text-[64px] leading-[0.92] font-bold tracking-[-0.05em] sm:text-[120px] lg:text-[156px]">
+            <span className="word-in inline-block" style={{ animationDelay: '0ms' }}>CRM.</span>{' '}
+            <span className="word-in inline-block" style={{ animationDelay: '180ms' }}>Data.</span>{' '}
+            <span className="word-in inline-block" style={{ animationDelay: '360ms' }}>
+              <span className="hl">IA</span>.
+            </span>
+          </h1>
+
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_1fr] lg:gap-16">
+            <p className="font-display text-[26px] leading-[1.15] font-semibold tracking-[-0.025em] sm:text-[34px]">{TAGLINE}</p>
             <div>
-              <Eyebrow>Agence IA connectée au CRM · Partenaire HubSpot</Eyebrow>
-              <h1 className="text-[44px] leading-[0.98] font-bold sm:text-[76px] lg:text-[84px]">
-                Des agents IA qui marchent, parce que vos données sont <span className="hl">justes</span>.
-              </h1>
-            </div>
-            <div className="lg:pb-3">
               <p className="mb-7 text-[18px] text-muted">
                 Agents IA, applications et sites sur mesure, branchés sur votre CRM, votre ERP, votre facturation et votre
                 e-commerce. Nous prenons en charge toute la boucle, des processus jusqu’à la mesure des résultats.
@@ -209,9 +214,7 @@ export default function HomePage() {
                   Voir les cas clients
                 </ButtonLink>
               </div>
-              <p className="mt-5 text-[13.5px] text-muted">
-                30 minutes, gratuit · Certifié {FOUNDER.certification}
-              </p>
+              <p className="mt-5 text-[13.5px] text-muted">30 minutes, gratuit · Certifié {FOUNDER.certification}</p>
             </div>
           </div>
 
