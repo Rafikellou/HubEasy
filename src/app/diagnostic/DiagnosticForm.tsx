@@ -150,7 +150,7 @@ export function DiagnosticForm() {
 
   if (done) {
     return (
-      <div className="rounded-[20px] border border-line bg-white p-6 sm:p-9">
+      <div className="rounded-[28px] border border-line bg-white p-6 shadow-[0_30px_80px_-35px_rgb(27_25_22/0.35)] sm:p-10">
         <h2 ref={headingRef} tabIndex={-1} className="mb-3 text-2xl font-bold outline-none sm:text-3xl">
           {done === 'rappel' ? 'Merci, Rafik vous rappelle.' : 'Merci, il ne reste qu’à choisir votre créneau.'}
         </h2>
@@ -180,20 +180,23 @@ export function DiagnosticForm() {
   }
 
   return (
-    <form onSubmit={next} noValidate className="rounded-[20px] border border-line bg-white p-6 sm:p-9">
+    <form onSubmit={next} noValidate className="rounded-[28px] border border-line bg-white p-6 shadow-[0_30px_80px_-35px_rgb(27_25_22/0.35)] sm:p-10">
+      <div aria-hidden className="mb-5 h-1 overflow-hidden rounded-full bg-stone">
+        <div className="h-full rounded-full bg-orange transition-all duration-500" style={{ width: `${((step + 1) / STEP_TITLES.length) * 100}%` }} />
+      </div>
       <ol className="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Étapes">
         {STEP_TITLES.map((t, i) => (
           <li
             key={t}
             aria-current={i === step ? 'step' : undefined}
-            className={cn('font-semibold', i === step ? 'text-ink' : i < step ? 'text-orange-text' : 'text-muted')}
+            className={cn('font-semibold transition-colors', i === step ? 'text-ink' : i < step ? 'text-orange-text' : 'text-muted')}
           >
             {i + 1} · {t}
           </li>
         ))}
       </ol>
 
-      <h2 ref={headingRef} tabIndex={-1} className="mb-6 text-2xl font-bold outline-none sm:text-3xl">
+      <h2 ref={headingRef} tabIndex={-1} className="mb-7 text-[28px] leading-[1.05] font-bold outline-none sm:text-[36px]">
         {['De quoi avez-vous besoin ?', 'Quels outils utilisez-vous ?', 'Qui êtes-vous ?', 'Comment préférez-vous échanger ?'][step]}
       </h2>
 

@@ -67,7 +67,7 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={cn('py-16 sm:py-[88px]', tone === 'stone' && 'bg-stone', className)}>
+    <section id={id} className={cn('py-20 sm:py-28', tone === 'stone' && 'bg-paper', className)}>
       <Container>{children}</Container>
     </section>
   );
@@ -86,34 +86,44 @@ export function PageHero({
   eyebrow,
   title,
   intro,
+  aside,
   children,
 }: {
   eyebrow: string;
-  title: string;
+  /** Short and sharp: two to five words. Wrap the key word in <span className="hl">. */
+  title: ReactNode;
   intro: ReactNode;
+  /** Optional illustration on the right (large screens) or below (small screens). */
+  aside?: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden pt-14 pb-12 sm:pt-[88px] sm:pb-16">
-      <div aria-hidden className="dot-grid pointer-events-none absolute -top-20 right-[-10%] h-[420px] w-[620px] opacity-70" />
-      <Container className="relative">
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="mb-6 max-w-[960px] text-[42px] font-bold leading-[1] sm:text-[68px]">{title}</h1>
-        <div className="mb-7 max-w-[680px] text-[19px] text-muted">{intro}</div>
-        {children ?? (
-          <div className="flex flex-wrap gap-3">
-            <ButtonLink href="/diagnostic">Réserver un diagnostic</ButtonLink>
-            <ButtonLink href="/cas-clients" variant="outline">
-              Voir les cas clients
-            </ButtonLink>
-          </div>
-        )}
+    <section className="relative -mt-[76px] overflow-hidden bg-paper pt-[124px] pb-16 sm:pt-[150px] sm:pb-24">
+      <div aria-hidden className="dot-grid pointer-events-none absolute inset-x-0 top-0 h-[520px]" />
+      <div aria-hidden className="pointer-events-none absolute -top-20 right-[-10%] h-[420px] w-[620px] rounded-full bg-orange/12 blur-[110px]" />
+      <Container className={cn('relative', aside && 'grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.15fr_1fr]')}>
+        <div>
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <h1 className="mb-6 max-w-[900px] text-[46px] leading-[0.98] font-bold sm:text-[76px]">{title}</h1>
+          <div className="mb-8 max-w-[620px] text-[18px] text-muted sm:text-[19px]">{intro}</div>
+          {children ?? (
+            <div className="flex flex-wrap gap-3">
+              <ButtonLink href="/diagnostic" variant="dark">
+                Réserver un diagnostic
+              </ButtonLink>
+              <ButtonLink href="/cas-clients" variant="outline">
+                Voir les cas clients
+              </ButtonLink>
+            </div>
+          )}
+        </div>
+        {aside && <div className="flex justify-center">{aside}</div>}
       </Container>
     </section>
   );
 }
 
-/** Numbered or titled items on white cards, for stone sections. */
+/** Numbered or titled items on white cards, for paper sections. */
 export function CardGrid({
   items,
   min = 240,
@@ -122,16 +132,26 @@ export function CardGrid({
   min?: number;
 }) {
   return (
-    <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(${min}px, 100%), 1fr))` }}>
-      {items.map((item) => (
+    <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(${min}px, 100%), 1fr))` }}>
+      {items.map((item, i) => (
         <div
           key={item.title}
-          className={cn('rounded-2xl p-[22px]', item.highlight ? 'bg-agent text-white' : 'bg-white')}
+          className={cn(
+            'group rounded-[24px] border p-7 transition-all duration-300 hover:-translate-y-1',
+            item.highlight
+              ? 'border-agent bg-agent text-white'
+              : 'border-line bg-white hover:shadow-[0_20px_50px_-25px_rgb(27_25_22/0.3)]',
+          )}
         >
-          <h3 className="mb-1.5 text-[19px] font-bold">
-            {item.index && <span className={cn('mr-1', !item.highlight && 'text-orange-text')}>{item.index}</span>}
-            {item.title}
-          </h3>
+          <p
+            className={cn(
+              'mb-6 font-display text-[15px] font-bold tabular-nums',
+              item.highlight ? 'text-white/70' : 'text-orange-text',
+            )}
+          >
+            {item.index ?? String(i + 1).padStart(2, '0')}
+          </p>
+          <h3 className="mb-2 text-[22px] leading-[1.1] font-bold">{item.title}</h3>
           <div className={cn('text-[15px]', !item.highlight && 'text-muted')}>{item.text}</div>
         </div>
       ))}
@@ -160,19 +180,30 @@ export function Steps({ items }: { items: { title: string; text: ReactNode }[] }
 export type FaqItem = { q: string; a: string };
 
 /** Visible FAQ plus its FAQPage structured data, so the two never drift apart. */
-export function Faq({ items, title = 'Questions fréquentes', tone = 'stone' }: { items: FaqItem[]; title?: string; tone?: 'white' | 'stone' }) {
+export function Faq({ items, title = 'Vos questions', tone = 'stone' }: { items: FaqItem[]; title?: string; tone?: 'white' | 'stone' }) {
   return (
     <Section tone={tone}>
-      <div className="flex flex-wrap items-start gap-10">
-        <h2 className="flex-[1_1_280px] text-3xl font-bold leading-[1.12] sm:text-4xl">{title}</h2>
-        <dl className="min-w-0 flex-[2_1_520px]">
-          {items.map((item) => (
-            <div key={item.q} className="border-t border-line-strong py-[18px] last:border-b">
-              <dt className="mb-1.5 font-semibold">{item.q}</dt>
-              <dd className="text-[15px] text-muted">{item.a}</dd>
-            </div>
+      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_1.8fr]">
+        <div>
+          <Eyebrow>FAQ</Eyebrow>
+          <h2 className="text-[34px] leading-[1.02] font-bold sm:text-[52px]">{title}</h2>
+        </div>
+        <div className="divide-y divide-line-strong border-y border-line-strong">
+          {items.map((item, i) => (
+            <details key={item.q} className="group py-1" open={i === 0}>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-[19px] font-semibold [&::-webkit-details-marker]:hidden">
+                {item.q}
+                <span
+                  aria-hidden
+                  className="grid h-8 w-8 flex-none place-items-center rounded-full border border-line-strong text-lg transition-transform duration-300 group-open:rotate-45 group-open:border-ink group-open:bg-ink group-open:text-white"
+                >
+                  +
+                </span>
+              </summary>
+              <p className="max-w-[680px] pb-6 text-muted">{item.a}</p>
+            </details>
           ))}
-        </dl>
+        </div>
       </div>
       <JsonLd
         data={{

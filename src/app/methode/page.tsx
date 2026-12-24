@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { CardGrid, CtaBand, Faq, H2, JsonLd, Lede, PageHero, Section, Steps } from '@/components/ui';
+import { Reveal } from '@/components/Reveal';
+import { CardGrid, CtaBand, Eyebrow, Faq, H2, JsonLd, Lede, PageHero, Section, Steps } from '@/components/ui';
 import { SITE_URL } from '@/content/site';
 
 export const metadata: Metadata = {
@@ -21,29 +22,76 @@ const STEPS = [
   },
 ];
 
+/** Hero illustration: a roadmap split into phases, each with its deliverable and a fixed price. Fictional. */
+function RoadmapCard() {
+  const phases = [
+    { name: 'Diagnostic', deliverable: 'État des lieux et feuille de route', state: 'Livré' },
+    { name: 'Phase 1 · Données', deliverable: 'CRM dédoublonné et structuré', state: 'Livré' },
+    { name: 'Phase 2 · Intégrations', deliverable: 'CRM relié à l’ERP et à la facturation', state: 'En cours' },
+    { name: 'Phase 3 · Agent IA', deliverable: 'Agent commercial en production', state: 'À décider' },
+  ];
+  return (
+    <div aria-hidden className="w-full max-w-[460px] rounded-[24px] border border-line bg-white p-5 shadow-[0_30px_80px_-30px_rgb(27_25_22/0.35)]">
+      <div className="mb-4 flex items-center justify-between px-1">
+        <p className="font-display text-[16px] font-semibold">Feuille de route</p>
+        <span className="rounded-full bg-stone px-2.5 py-0.5 text-[11px] text-muted">un forfait par phase</span>
+      </div>
+      <ol className="space-y-2.5">
+        {phases.map((p) => (
+          <li key={p.name} className="flex items-center gap-3 rounded-xl border border-line px-4 py-3 text-[13px]">
+            <span
+              className={
+                p.state === 'Livré'
+                  ? 'h-2.5 w-2.5 flex-none rounded-full bg-[#22a06b]'
+                  : p.state === 'En cours'
+                    ? 'pulse h-2.5 w-2.5 flex-none rounded-full bg-agent'
+                    : 'h-2.5 w-2.5 flex-none rounded-full border border-line-strong'
+              }
+            />
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold">{p.name}</p>
+              <p className="truncate text-muted">{p.deliverable}</p>
+            </div>
+            <span className="flex-none text-[11.5px] font-semibold text-muted">{p.state}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 export default function MethodePage() {
   return (
     <>
       <PageHero
         eyebrow="Méthode"
-        title="Un diagnostic, une feuille de route, des phases livrées."
+        title={<>Des livrables, <span className="hl">pas des heures</span>.</>}
+        aside={<RoadmapCard />}
         intro="Vous savez à chaque étape ce que vous payez et ce que vous recevez. Pas de grille de prix, pas de décompte d’heures : un devis par phase, pour un livrable défini à l’avance."
       />
 
-      <Section tone="stone">
-        <H2 className="mb-9">Quatre étapes, toujours les mêmes</H2>
-        <div className="rounded-[18px] bg-white">
+      <Section>
+        <Reveal>
+          <Eyebrow>Le déroulé</Eyebrow>
+          <H2 className="mb-12">Quatre étapes</H2>
+        </Reveal>
+        <Reveal>
           <Steps items={STEPS} />
-        </div>
-        <p className="mt-8 max-w-[720px]">
-          <strong>Ce que nous vous demandons :</strong> un référent de votre côté, des accès à vos outils et des retours
-          réguliers pendant chaque phase.
-        </p>
+        </Reveal>
+        <Reveal className="mt-14 flex flex-wrap items-center gap-3 rounded-[24px] border border-line bg-paper p-6 sm:p-7">
+          <p className="mr-3 font-display text-lg font-bold">De votre côté :</p>
+          {['un référent', 'des accès à vos outils', 'des retours réguliers pendant chaque phase'].map((t) => (
+            <span key={t} className="rounded-full border border-line bg-white px-4 py-2 text-[15px]">
+              {t}
+            </span>
+          ))}
+        </Reveal>
       </Section>
 
-      <Section id="accompagnement" className="scroll-mt-20">
-        <H2>Accompagnement IA, dans la durée</H2>
-        <Lede className="mb-10">
+      <Section id="accompagnement" tone="stone" className="scroll-mt-24">
+        <Eyebrow>Accompagnement IA</Eyebrow>
+        <H2>Dans la durée</H2>
+        <Lede className="mb-12 text-[18px]">
           Un outil ne sert que s’il est utilisé. Après la livraison, nous pouvons former vos équipes et piloter vos outils
           chaque mois.
         </Lede>
@@ -67,6 +115,7 @@ export default function MethodePage() {
       </Section>
 
       <Faq
+        tone="white"
         items={[
           {
             q: 'Pourquoi ne pas afficher de prix ?',

@@ -30,16 +30,21 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <>
-      <article className="pt-14 pb-16 sm:pt-[72px] sm:pb-[88px]">
-        <Container>
+      <article className="pb-20 sm:pb-28">
+        <div className="relative -mt-[76px] mb-14 overflow-hidden bg-paper pt-[124px] pb-14 sm:pt-[150px]">
+          <div aria-hidden className="dot-grid pointer-events-none absolute inset-x-0 top-0 h-[420px]" />
+          <Container className="relative">
           <p className="mb-6 text-sm">
             <Link href="/blog" className="font-semibold">← Tous les articles</Link>
           </p>
           <Eyebrow>{a.category}</Eyebrow>
-          <h1 className="mb-5 max-w-[860px] text-[34px] font-bold leading-[1.1] sm:text-[48px]">{a.title}</h1>
-          <p className="mb-10 text-[15px] text-muted">
+          <h1 className="mb-5 max-w-[900px] text-[36px] leading-[1.02] font-bold sm:text-[54px]">{a.title}</h1>
+          <p className="text-[15px] text-muted">
             <time dateTime={a.date}>{formatDate(a.date)}</time> · {a.readTime} de lecture
           </p>
+          </Container>
+        </div>
+        <Container>
           {/* Static content written by HubEasy, not user input. */}
           <div className="prose-hub" dangerouslySetInnerHTML={{ __html: a.content }} />
         </Container>

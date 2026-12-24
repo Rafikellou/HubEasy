@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { Reveal } from '@/components/Reveal';
 import { CtaBand, PageHero, Section } from '@/components/ui';
 import { articles } from '@/content/articles';
 import { formatDate } from '@/lib/utils';
@@ -14,27 +15,27 @@ export default function BlogPage() {
     <>
       <PageHero
         eyebrow="Blog"
-        title="CRM, intégrations et agents IA, expliqués simplement."
+        title={<>Retours de <span className="hl">terrain</span>.</>}
         intro="Des articles tirés de nos projets : ce qui marche, ce qui coince, et comment l’éviter."
       >
         <></>
       </PageHero>
-      <Section tone="stone" className="pt-12 sm:pt-16">
-        <ul className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))' }}>
-          {articles.map((a) => (
-            <li key={a.slug}>
+      <Section className="pt-14 sm:pt-20">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {articles.map((a, i) => (
+            <Reveal as="li" key={a.slug} delay={(i % 3) * 70}>
               <Link
                 href={`/blog/${a.slug}`}
-                className="flex h-full flex-col rounded-[18px] bg-white p-7 text-ink no-underline hover:text-ink hover:shadow-md"
+                className="group flex h-full flex-col rounded-[24px] border border-line bg-white p-7 text-ink no-underline transition-all duration-300 hover:-translate-y-1 hover:text-ink hover:shadow-[0_24px_50px_-26px_rgb(27_25_22/0.35)]"
               >
-                <p className="mb-2 text-sm font-semibold text-orange-text">{a.category}</p>
-                <h2 className="mb-3 text-xl font-bold leading-snug">{a.title}</h2>
+                <span className="mb-5 w-fit rounded-full border border-line px-3 py-1 text-[12px] font-semibold text-muted">{a.category}</span>
+                <h2 className="mb-3 text-[21px] leading-[1.2] font-bold transition-colors group-hover:text-orange-text">{a.title}</h2>
                 <p className="mb-5 flex-1 text-[15px] text-muted">{a.excerpt}</p>
                 <p className="text-sm text-muted">
                   <time dateTime={a.date}>{formatDate(a.date)}</time> · {a.readTime} de lecture
                 </p>
               </Link>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </Section>

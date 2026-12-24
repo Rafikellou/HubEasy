@@ -17,7 +17,7 @@ export default function AppsEtSitesPage() {
     <OfferPage
       path="/apps-et-sites"
       eyebrow="Apps et sites"
-      title="Des applications et des sites alimentés par votre CRM."
+      title={<>Zéro <span className="hl">ressaisie</span>.</>}
       intro="Quand votre CRM fait référence, votre site et vos outils métier devraient s’en nourrir directement. Nous construisons les ponts qui suppriment la ressaisie, et la surveillance qui prévient avant qu’une erreur ne se voie."
       serviceName="Sites et applications sur mesure connectés au CRM"
       itemsTitle="Ce que nous livrons"

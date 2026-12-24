@@ -241,31 +241,32 @@ export default function HomePage() {
           <Reveal>
             <Eyebrow>Le problème</Eyebrow>
             <H2 className="max-w-[860px]">
-              Un agent IA ne vaut que ce que valent <span className="text-muted">vos données.</span>
+              Mauvaises données, <span className="text-muted">mauvais agent.</span>
             </H2>
             <p className="mb-12 max-w-[640px] text-[18px] text-muted">
-              La plupart des projets IA s’arrêtent au même endroit. Le scénario est presque toujours le même.
+              Un agent IA ne vaut que ce que valent vos données. La plupart des projets IA s’arrêtent au même endroit, et le
+              scénario est presque toujours le même.
             </p>
           </Reveal>
 
           <div className="space-y-4">
             <ProblemCard
               index="01 · Données"
-              title="Le CRM est mal tenu"
+              title="CRM en désordre"
               text="Doublons, fiches incomplètes, champs remplis au hasard. L’agent apprend de ce qu’il trouve, et il trouve du bruit."
             >
               <MiniDuplicates />
             </ProblemCard>
             <ProblemCard
               index="02 · Intégrations"
-              title="Les outils ne se parlent pas"
+              title="Outils isolés"
               text="Le CRM ignore ce que sait l’ERP, la facturation vit dans son coin. L’agent répond avec une partie de l’information."
             >
               <MiniSync />
             </ProblemCard>
             <ProblemCard
               index="03 · Adoption"
-              title="L’agent se trompe, l’équipe décroche"
+              title="L’équipe décroche"
               text="Quelques réponses fausses suffisent : l’équipe cesse de s’en servir, et le projet IA s’arrête là."
               dark
             >
@@ -275,7 +276,7 @@ export default function HomePage() {
 
           <Reveal className="mt-20 sm:mt-24">
             <p className="max-w-[900px] font-display text-[34px] leading-[1.05] font-bold tracking-[-0.035em] sm:text-[52px]">
-              Nous commençons par <span className="hl hl-anim">ce qui le fait marcher.</span>
+              Nous commençons par <span className="hl hl-anim">la base.</span>
             </p>
           </Reveal>
         </Container>
@@ -290,7 +291,7 @@ export default function HomePage() {
           <div>
             <Reveal>
               <Eyebrow>Notre approche</Eyebrow>
-              <H2 className="mb-10">Toute la boucle, des processus à la mesure.</H2>
+              <H2 className="mb-10">Toute la <span className="hl">boucle</span>.</H2>
             </Reveal>
             <ol className="space-y-1">
               {LOOP.map((item, i) => (
@@ -321,7 +322,7 @@ export default function HomePage() {
         <Container>
           <Reveal>
             <Eyebrow>Ce que nous faisons</Eyebrow>
-            <H2 className="mb-12 max-w-[760px]">Trois façons de travailler avec nous, un même socle.</H2>
+            <H2 className="mb-12 max-w-[760px]">Trois offres, un socle.</H2>
           </Reveal>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -332,7 +333,7 @@ export default function HomePage() {
               >
                 <div aria-hidden className="pointer-events-none absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-agent/40 blur-3xl" />
                 <span className="mb-6 inline-flex w-fit rounded-full bg-agent px-3 py-1 text-[12px] font-semibold">Le cœur</span>
-                <h3 className="mb-3 text-[30px] leading-[1.05] font-bold">Agents IA sur mesure</h3>
+                <h3 className="mb-3 text-[30px] leading-[1.05] font-bold">Agents IA</h3>
                 <p className="mb-8 text-line-strong">
                   Des agents marketing, commerciaux et back-office qui travaillent dans vos outils : qualification, préparation
                   de rendez-vous, relances, qualité des données.
@@ -358,12 +359,12 @@ export default function HomePage() {
             </Reveal>
 
             <Reveal delay={80}>
-              <OfferCard href="/apps-et-sites" title="Applications et sites connectés" cta="Voir les apps et sites">
+              <OfferCard href="/apps-et-sites" title="Apps et sites" cta="Voir les apps et sites">
                 Des sites et des portails alimentés par votre CRM, sans ressaisie.
               </OfferCard>
             </Reveal>
             <Reveal delay={160}>
-              <OfferCard href="/methode#accompagnement" title="Accompagnement IA" cta="Voir l’accompagnement">
+              <OfferCard href="/methode#accompagnement" title="Accompagnement" cta="Voir l’accompagnement">
                 Un diagnostic, la formation de vos équipes, puis un pilotage mensuel.
               </OfferCard>
             </Reveal>
@@ -401,12 +402,10 @@ export default function HomePage() {
           <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <div>
               <Eyebrow>Cas client{featured.partner ? ` · avec l’agence ${featured.partner.name}` : ''}</Eyebrow>
-              <H2 className="mb-0 max-w-[820px]">
-                {featured.client}
-                <span className="text-muted">
-                  {'\u00a0'}: {featured.title.charAt(0).toLowerCase() + featured.title.slice(1)}
-                </span>
-              </H2>
+              <H2 className="mb-3 max-w-[820px]">{featured.client}</H2>
+              <p className="max-w-[640px] font-display text-[22px] leading-[1.2] font-semibold tracking-[-0.02em] text-muted sm:text-[26px]">
+                {featured.title}
+              </p>
             </div>
             <ArrowLink href={`/cas-clients/${featured.slug}`}>Lire le cas</ArrowLink>
           </Reveal>
@@ -458,7 +457,7 @@ export default function HomePage() {
           <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <div>
               <Eyebrow>Méthode</Eyebrow>
-              <H2 className="mb-0">Comment nous travaillons</H2>
+              <H2 className="mb-0">Quatre étapes</H2>
             </div>
             <ArrowLink href="/methode">Voir la méthode en détail</ArrowLink>
           </Reveal>
@@ -487,7 +486,7 @@ export default function HomePage() {
           </Reveal>
           <Reveal delay={100}>
             <Eyebrow>Votre interlocuteur</Eyebrow>
-            <H2 className="max-w-[680px]">Du premier appel à la livraison, la même personne.</H2>
+            <H2 className="max-w-[680px]">Un seul <span className="hl">interlocuteur</span>.</H2>
             <p className="mb-6 max-w-[640px] text-[18px] text-muted">
               HubEasy a été fondée par Rafik Kellou. {FOUNDER.bio} Il est certifié {FOUNDER.certification}. Vous parlez
               directement à celui qui conçoit et qui livre : pas de chef de projet relais, pas de junior.
@@ -506,7 +505,7 @@ export default function HomePage() {
               <span aria-hidden className="h-px w-6 bg-orange" />
               Byou · sur invitation
             </p>
-            <h2 className="mb-5 text-[36px] leading-[1.02] font-bold sm:text-[54px]">Nous lançons Byou, notre propre CRM.</h2>
+            <h2 className="mb-5 text-[36px] leading-[1.02] font-bold sm:text-[54px]">Byou, notre CRM.</h2>
             <p className="mb-8 max-w-[600px] text-line-strong">
               Un CRM qui vous appartient, avec six assistants IA intégrés. Pour ce projet, Rafik s’est associé à Ahmed.
               Concevoir et faire tourner notre propre logiciel nous impose la même exigence sur vos projets. Nous restons

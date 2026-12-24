@@ -16,10 +16,10 @@ export default function CrmPage() {
     <OfferPage
       path="/crm-et-integrations"
       eyebrow="CRM et intégrations · le socle"
-      title="Un CRM propre, relié au reste de votre entreprise."
+      title={<>Un CRM propre et <span className="hl">relié</span>.</>}
       intro="Le CRM est le cœur de vos ventes et de votre marketing. Nous le mettons en place, le remettons en ordre et le relions à vos autres outils : c’est aussi le socle de tout projet IA."
       serviceName="Intégration CRM, migration Salesforce vers HubSpot et connexion aux outils métier"
-      itemsTitle="Ce que nous faisons"
+      itemsTitle="Nos chantiers"
       items={[
         { title: 'HubSpot', text: 'Mise en place, refonte et nettoyage, en tant que partenaire HubSpot.' },
         {

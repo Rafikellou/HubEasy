@@ -15,10 +15,10 @@ export default function AgentsIaPage() {
     <OfferPage
       path="/agents-ia"
       eyebrow="Agents IA"
-      title="Des agents IA qui travaillent dans vos outils."
+      title={<>Des agents qui <span className="hl">agissent</span>.</>}
       intro="Un agent IA exécute une tâche de bout en bout : il lit vos données, prend une décision simple et agit dans vos outils. Nous les concevons sur mesure, et nous ne les branchons sur votre CRM qu’après avoir vérifié que vos données tiennent la route."
       serviceName="Conception d’agents IA sur mesure connectés au CRM"
-      itemsTitle="Des exemples tirés de nos projets"
+      itemsTitle="Nos agents"
       items={[
         {
           title: 'Agent marketing',
@@ -55,7 +55,7 @@ export default function AgentsIaPage() {
         ],
         label: 'Trois agents IA reliés au CRM, chacun à côté de l’outil dans lequel il agit',
       }}
-      stepsTitle="Comment nous construisons un agent"
+      stepsTitle="Cinq étapes"
       steps={[
         { title: 'Cadrage', text: 'Une tâche précise et un indicateur pour juger du résultat.' },
         { title: 'Données', text: 'Vérification et, si besoin, nettoyage avant tout branchement.' },

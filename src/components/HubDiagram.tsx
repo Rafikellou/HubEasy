@@ -1,6 +1,7 @@
 /**
  * "Le hub": the CRM in the centre, linked to the client's other tools and to AI agents.
  * Drawn in SVG so it scales with its container. Agents are blue, tools are white pills.
+ * Pulses travel along each link (SMIL, no JavaScript): data flowing between the CRM and the tools.
  */
 
 export type HubNode = { label: string; agent?: boolean };
@@ -43,19 +44,32 @@ export function HubDiagram({
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className="h-auto w-full max-w-[440px]">
-      <rect width={W} height={H} rx="24" fill="var(--color-stone)" />
-      {placed.map((n) => (
-        <line
-          key={`l-${n.label}`}
-          x1={CX}
-          y1={CY}
-          x2={n.x}
-          y2={n.y}
-          stroke={n.agent ? 'var(--color-agent)' : 'var(--color-line-strong)'}
-          strokeWidth="2"
-        />
-      ))}
-      <circle cx={CX} cy={CY} r="82" fill="var(--color-orange)" opacity="0.18" />
+      <defs>
+        <radialGradient id="hub-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="var(--color-orange)" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="var(--color-orange)" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx={CX} cy={CY} rx={RX + 10} ry={RY + 10} fill="none" stroke="var(--color-line)" strokeDasharray="2 6" />
+      <circle cx={CX} cy={CY} r="150" fill="url(#hub-glow)" />
+      {placed.map((n, i) => {
+        const color = n.agent ? 'var(--color-agent)' : 'var(--color-line-strong)';
+        // Agents push data into the CRM, tools receive it: the pulse direction says so.
+        const path = n.agent ? `M ${n.x} ${n.y} L ${CX} ${CY}` : `M ${CX} ${CY} L ${n.x} ${n.y}`;
+        return (
+          <g key={`l-${n.label}`}>
+            <line x1={CX} y1={CY} x2={n.x} y2={n.y} stroke={color} strokeWidth="1.5" strokeDasharray={n.agent ? undefined : '4 4'} />
+            <circle r="3.5" fill={n.agent ? 'var(--color-agent)' : 'var(--color-orange)'}>
+              <animateMotion dur="2.6s" begin={`${(i * 0.45).toFixed(2)}s`} repeatCount="indefinite" path={path} />
+              <animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin={`${(i * 0.45).toFixed(2)}s`} repeatCount="indefinite" />
+            </circle>
+          </g>
+        );
+      })}
+      <circle cx={CX} cy={CY} r="70" fill="none" stroke="var(--color-orange)" opacity="0.5">
+        <animate attributeName="r" values="70;96" dur="2.4s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.5;0" dur="2.4s" repeatCount="indefinite" />
+      </circle>
       <circle cx={CX} cy={CY} r="70" fill="var(--color-orange)" />
       <text
         x={CX}
@@ -83,6 +97,7 @@ export function HubDiagram({
             rx="16"
             fill={n.agent ? 'var(--color-agent)' : '#fff'}
             stroke={n.agent ? 'none' : 'var(--color-line-strong)'}
+            style={{ filter: 'drop-shadow(0 4px 10px rgb(27 25 22 / 0.08))' }}
           />
           <text
             x={n.x}
