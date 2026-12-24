@@ -18,6 +18,14 @@ export function Logo({ className }: { className?: string }) {
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Close the mobile menu after navigating.
   useEffect(() => setOpen(false), [pathname]);
@@ -25,21 +33,28 @@ export function Header() {
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
-      <Container className="flex items-center justify-between gap-4 py-4">
+    <header className="sticky top-0 z-40 px-3 pt-3">
+      <div
+        className={cn(
+          'mx-auto flex max-w-[1240px] items-center justify-between gap-4 rounded-full border py-2.5 pr-2.5 pl-6 transition-all duration-300',
+          scrolled || open
+            ? 'border-line bg-white/85 shadow-[0_8px_30px_-12px_rgb(27_25_22/0.25)] backdrop-blur-md'
+            : 'border-transparent bg-transparent',
+        )}
+      >
         <Link href="/" aria-label="HubEasy, accueil" className="no-underline">
           <Logo />
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden items-center gap-6 text-[15px] lg:flex">
+        <nav aria-label="Navigation principale" className="hidden items-center gap-1 text-[15px] lg:flex">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? 'page' : undefined}
               className={cn(
-                'text-ink no-underline hover:text-orange-text',
-                isActive(item.href) && 'font-semibold text-orange-text',
+                'rounded-full px-3.5 py-2 text-ink no-underline transition-colors hover:bg-stone hover:text-ink',
+                isActive(item.href) && 'bg-stone font-semibold',
               )}
             >
               {item.label}
@@ -47,7 +62,7 @@ export function Header() {
           ))}
           <Link
             href="/diagnostic"
-            className="rounded-full bg-ink px-[18px] py-2.5 font-semibold text-white no-underline hover:bg-black hover:text-white"
+            className="ml-3 rounded-full bg-ink px-[18px] py-2.5 font-semibold text-white no-underline transition-colors hover:bg-black hover:text-white"
           >
             Réserver un diagnostic
           </Link>
@@ -62,10 +77,10 @@ export function Header() {
         >
           {open ? 'Fermer' : 'Menu'}
         </button>
-      </Container>
+      </div>
 
       {open && (
-        <nav id="menu-mobile" aria-label="Navigation principale" className="border-t border-line bg-white lg:hidden">
+        <nav id="menu-mobile" aria-label="Navigation principale" className="mx-auto mt-2 max-w-[1240px] rounded-3xl border border-line bg-white shadow-lg lg:hidden">
           <Container className="flex flex-col py-3">
             {NAV.map((item) => (
               <Link

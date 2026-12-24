@@ -10,9 +10,9 @@ type ButtonVariant = 'orange' | 'dark' | 'outline';
 
 const buttonStyles: Record<ButtonVariant, string> = {
   // Orange fill carries dark text: white on #FF5B14 does not reach a readable contrast.
-  orange: 'bg-orange text-ink hover:bg-orange-soft hover:text-ink',
-  dark: 'bg-ink text-white hover:bg-black hover:text-white',
-  outline: 'border-[1.5px] border-ink text-ink hover:bg-ink hover:text-white',
+  orange: 'bg-orange text-ink shadow-[inset_0_-2px_0_rgb(0_0_0/0.12)] hover:bg-orange-soft hover:text-ink',
+  dark: 'bg-ink text-white shadow-[inset_0_-2px_0_rgb(255_255_255/0.08),0_8px_20px_-8px_rgb(27_25_22/0.5)] hover:bg-black hover:text-white',
+  outline: 'border border-line-strong bg-white text-ink hover:border-ink hover:text-ink',
 };
 
 export function ButtonLink({
@@ -28,7 +28,7 @@ export function ButtonLink({
 }) {
   const external = /^https?:\/\//.test(href);
   const classes = cn(
-    'inline-flex items-center justify-center rounded-full px-6 py-3.5 text-base font-semibold no-underline transition-colors',
+    'group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-base font-semibold no-underline transition-all duration-200 hover:-translate-y-px active:translate-y-0',
     buttonStyles[variant],
     className,
   );
@@ -47,7 +47,12 @@ export function ButtonLink({
 }
 
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cn('mb-4 text-sm font-semibold text-orange-text', className)}>{children}</p>;
+  return (
+    <p className={cn('mb-5 flex items-center gap-3 text-[12.5px] font-semibold tracking-[0.12em] text-muted uppercase', className)}>
+      <span aria-hidden className="h-px w-6 bg-orange" />
+      {children}
+    </p>
+  );
 }
 
 export function Section({
@@ -69,7 +74,7 @@ export function Section({
 }
 
 export function H2({ children, className }: { children: ReactNode; className?: string }) {
-  return <h2 className={cn('mb-4 text-3xl font-bold leading-[1.1] sm:text-[42px]', className)}>{children}</h2>;
+  return <h2 className={cn('mb-5 text-[34px] font-bold leading-[1.02] sm:text-[52px]', className)}>{children}</h2>;
 }
 
 export function Lede({ children, className }: { children: ReactNode; className?: string }) {
@@ -89,10 +94,11 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="pt-14 pb-12 sm:pt-[72px] sm:pb-14">
-      <Container>
+    <section className="relative overflow-hidden pt-14 pb-12 sm:pt-[88px] sm:pb-16">
+      <div aria-hidden className="dot-grid pointer-events-none absolute -top-20 right-[-10%] h-[420px] w-[620px] opacity-70" />
+      <Container className="relative">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="mb-5 max-w-[900px] text-[38px] font-bold leading-[1.05] sm:text-[56px]">{title}</h1>
+        <h1 className="mb-6 max-w-[960px] text-[42px] font-bold leading-[1] sm:text-[68px]">{title}</h1>
         <div className="mb-7 max-w-[680px] text-[19px] text-muted">{intro}</div>
         {children ?? (
           <div className="flex flex-wrap gap-3">
@@ -133,19 +139,17 @@ export function CardGrid({
   );
 }
 
-/** Steps inside one bordered block, as in the "Comment nous travaillons" section. */
+/** Numbered steps on a shared timeline, as in the "Comment nous travaillons" section. */
 export function Steps({ items }: { items: { title: string; text: ReactNode }[] }) {
   return (
-    <ol
-      className="grid overflow-hidden rounded-[18px] border border-line"
-      style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(230px, 100%), 1fr))' }}
-    >
+    <ol className="grid gap-x-8 gap-y-10" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(230px, 100%), 1fr))' }}>
       {items.map((step, i) => (
-        <li key={step.title} className="border-b border-line p-6 last:border-b-0 sm:border-r sm:last:border-r-0">
-          <p className="mb-2 font-display text-xl font-bold">
-            <span className="mr-1.5 text-orange-text">{i + 1}</span>
-            {step.title}
+        <li key={step.title} className="group relative border-t border-line-strong pt-6">
+          <span aria-hidden className="absolute -top-px left-0 h-[2px] w-10 bg-orange transition-all duration-500 group-hover:w-full" />
+          <p className="mb-3 font-display text-[44px] leading-none font-bold tracking-[-0.04em] text-line-strong tabular-nums">
+            {String(i + 1).padStart(2, '0')}
           </p>
+          <p className="mb-2 font-display text-xl font-bold">{step.title}</p>
           <div className="text-[15px] text-muted">{step.text}</div>
         </li>
       ))}
@@ -194,10 +198,11 @@ export function CtaBand({
   text?: string;
 }) {
   return (
-    <section className="bg-orange">
-      <Container className="flex flex-wrap items-center justify-between gap-6 py-16">
+    <section className="grain overflow-hidden bg-orange">
+      <div aria-hidden className="pointer-events-none absolute -top-40 -right-40 h-[480px] w-[480px] rounded-full bg-[#ffb08a] opacity-60 blur-3xl" />
+      <Container className="relative flex flex-wrap items-center justify-between gap-8 py-20 sm:py-24">
         <div className="min-w-0 flex-[1_1_480px]">
-          <h2 className="mb-2.5 text-3xl font-bold leading-[1.1] sm:text-[42px]">{title}</h2>
+          <h2 className="mb-3 text-[38px] font-bold leading-[1] sm:text-[60px]">{title}</h2>
           <p className="max-w-[620px] text-lg">{text}</p>
         </div>
         <ButtonLink href="/diagnostic" variant="dark" className="px-7 py-4">
@@ -220,8 +225,9 @@ export function JsonLd({ data }: { data: object }) {
 
 export function ArrowLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className="font-semibold">
-      {children} →
+    <Link href={href} className="group inline-flex items-center gap-1.5 font-semibold">
+      {children}
+      <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-1">→</span>
     </Link>
   );
 }
