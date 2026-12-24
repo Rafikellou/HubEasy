@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { HubDiagram } from '@/components/HubDiagram';
 import { ArrowLink, ButtonLink, CardGrid, Container, CtaBand, Eyebrow, Faq, H2, Lede, Section, Steps } from '@/components/ui';
 import { visibleCases } from '@/content/cases';
+import { ClientLogo } from '@/components/ClientLogo';
 import { BYOU_URL, CLIENTS, FOUNDER, TAGLINE } from '@/content/site';
 
 export const metadata: Metadata = {
@@ -81,12 +82,16 @@ export default function HomePage() {
           </div>
         </Container>
         <Container className="mt-12">
-          <p className="flex flex-wrap items-center gap-x-9 gap-y-3 text-[15px] text-muted">
+          <div className="flex flex-wrap items-center gap-x-10 gap-y-6 text-[15px] text-muted">
             <span>Ils nous font confiance</span>
-            {CLIENTS.map((name) => (
-              <span key={name} className="font-display text-xl font-semibold text-ink">{name}</span>
-            ))}
-          </p>
+            <ul className="flex flex-wrap items-center gap-x-10 gap-y-6">
+              {CLIENTS.map((c) => (
+                <li key={c.slug}>
+                  <ClientLogo client={c} />
+                </li>
+              ))}
+            </ul>
+          </div>
         </Container>
       </section>
 

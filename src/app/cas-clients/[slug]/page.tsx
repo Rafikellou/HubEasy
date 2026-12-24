@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation';
 import { HubDiagram } from '@/components/HubDiagram';
 import { Container, CtaBand, Eyebrow, H2, JsonLd, Section } from '@/components/ui';
 import { visibleCases } from '@/content/cases';
-import { SITE_URL } from '@/content/site';
+import { ClientLogo } from '@/components/ClientLogo';
+import { SITE_URL, getClient } from '@/content/site';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -46,6 +47,11 @@ export default async function CasePage({ params }: Props) {
             <p className="mb-4 text-sm">
               <Link href="/cas-clients" className="font-semibold">← Tous les cas clients</Link>
             </p>
+            {getClient(c.slug) && (
+              <div className="mb-6">
+                <ClientLogo client={getClient(c.slug)!} scale={1.25} />
+              </div>
+            )}
             <Eyebrow>
               {c.sector}
               {c.partner ? ` · avec l’agence ${c.partner.name}` : ''}

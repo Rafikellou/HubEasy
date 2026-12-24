@@ -4,17 +4,15 @@ import { CONTACT_EMAIL } from '@/content/site';
 
 export const metadata: Metadata = { title: 'Mentions légales', robots: { index: false, follow: true } };
 
-/**
- * TODO before launch: the old site showed placeholder values (SIRET "123 456 789 00012",
- * director "[Nom du dirigeant]"). The real ones must come from Rafik: legal form, SIREN/SIRET,
- * RCS, registered address, publication director. Until then the page says "à compléter".
- */
+/** Source: attestation d'immatriculation au RNE (INPI), à jour au 6 novembre 2025. */
 const COMPANY = {
-  name: 'HubEasy',
-  legalForm: 'À compléter',
-  siren: 'À compléter',
-  address: 'À compléter',
-  director: 'À compléter',
+  name: 'Rafik Kellou, entrepreneur individuel (EI)',
+  tradeName: 'HubEasy',
+  siren: '833 192 529',
+  siret: '833 192 529 00075',
+  ape: '6202A, conseil en systèmes et logiciels informatiques',
+  address: '2 rue des Forgettes, 76000 Rouen, France',
+  director: 'Rafik Kellou',
   vat: 'TVA non applicable, article 293 B du CGI',
 };
 
@@ -26,9 +24,11 @@ export default function MentionsLegalesPage() {
           <h1 className="mb-8 text-[38px] font-bold leading-tight sm:text-5xl">Mentions légales</h1>
           <h2>Éditeur du site</h2>
           <ul>
-            <li>Raison sociale : {COMPANY.name}</li>
-            <li>Forme juridique : {COMPANY.legalForm}</li>
-            <li>SIREN : {COMPANY.siren}</li>
+            <li>Éditeur : {COMPANY.name}</li>
+            <li>Nom commercial : {COMPANY.tradeName}</li>
+            <li>SIREN : {COMPANY.siren}, immatriculé au Registre national des entreprises</li>
+            <li>SIRET : {COMPANY.siret}</li>
+            <li>Code APE : {COMPANY.ape}</li>
             <li>Adresse : {COMPANY.address}</li>
             <li>TVA : {COMPANY.vat}</li>
             <li>Directeur de la publication : {COMPANY.director}</li>
@@ -38,7 +38,7 @@ export default function MentionsLegalesPage() {
           <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (vercel.com).</p>
           <h2>Propriété intellectuelle</h2>
           <p>
-            Les textes, visuels et éléments graphiques de ce site appartiennent à HubEasy, sauf mention contraire. Les noms
+            Les textes, visuels et éléments graphiques de ce site appartiennent à Rafik Kellou (HubEasy), sauf mention contraire. Les noms
             et marques des clients et partenaires cités appartiennent à leurs propriétaires et sont cités avec leur accord.
           </p>
           <h2>Responsabilité</h2>
@@ -47,7 +47,7 @@ export default function MentionsLegalesPage() {
             écrivez-nous à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
           </p>
           <h2>Droit applicable</h2>
-          <p>Ce site est soumis au droit français. Tout litige relève des tribunaux compétents de Paris.</p>
+          <p>Ce site est soumis au droit français. Tout litige relève des tribunaux français compétents.</p>
         </div>
       </Container>
     </section>

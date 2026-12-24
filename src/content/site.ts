@@ -4,8 +4,8 @@ export const TAGLINE = 'Des agents IA qui marchent, parce que vos données sont 
 export const DESCRIPTION =
   "Agence IA connectée au CRM : agents IA, applications et sites sur mesure, branchés sur votre CRM, votre ERP, votre facturation et votre e-commerce. Partenaire HubSpot, expert Salesforce.";
 
-/** Booking page for the 30-minute call. Still HubSpot Meetings until another tool replaces it. */
-export const BOOKING_URL = 'https://meetings-eu1.hubspot.com/rafik-kellou';
+/** Booking page for the 30-minute call (Byou). It reads no URL parameters, so nothing is prefilled. */
+export const BOOKING_URL = 'https://app.byoucrm.com/rdv/rafik-kellou';
 export const BYOU_URL = 'https://byoucrm.com';
 export const INDEXEL_URL = 'https://www.indexel.com';
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/hubeasy';
@@ -19,7 +19,22 @@ export const NAV = [
   { href: '/cas-clients', label: 'Cas clients' },
 ] as const;
 
-export const CLIENTS = ['Télécom Paris', 'Egerie', 'Qlower', 'Alma', 'AMF', 'Septeo'] as const;
+/**
+ * Client logos, taken from each client's own site (Télécom Paris: its official logo page).
+ * w/h are the file's intrinsic ratio; `height` is the displayed height in px, tuned by eye.
+ * `mono` logos are shown as a dark silhouette; the others (a block logo) in greyscale.
+ */
+export const CLIENTS = [
+  { slug: 'telecom-paris', name: 'Télécom Paris Executive Education', logo: '/images/clients/telecom-paris.png', w: 328, h: 324, height: 56, mono: false },
+  { slug: 'egerie', name: 'Egerie', logo: '/images/clients/egerie.svg', w: 234, h: 58, height: 26, mono: true },
+  { slug: 'qlower', name: 'Qlower', logo: '/images/clients/qlower.svg', w: 124, h: 26, height: 22, mono: true },
+  { slug: 'alma', name: 'Alma', logo: '/images/clients/alma.svg', w: 113, h: 32, height: 24, mono: true },
+  { slug: 'amf', name: 'AMF, mutuelle d’assurances', logo: '/images/clients/amf.svg', w: 445, h: 181, height: 40, mono: true },
+  { slug: 'septeo', name: 'Septeo', logo: '/images/clients/septeo.svg', w: 454, h: 103, height: 24, mono: true },
+] as const;
+
+export type Client = (typeof CLIENTS)[number];
+export const getClient = (slug: string) => CLIENTS.find((c) => c.slug === slug);
 
 export const FOUNDER = {
   name: 'Rafik Kellou',

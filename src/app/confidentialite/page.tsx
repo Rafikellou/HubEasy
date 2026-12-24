@@ -42,14 +42,13 @@ export default function ConfidentialitePage() {
 
           <h2>Où vont vos données</h2>
           <ul>
-            <li><strong>Byou</strong>, notre CRM : les demandes du formulaire et de Luke y sont enregistrées.</li>
+            <li><strong>Byou</strong>, notre CRM : les demandes du formulaire et de Luke y sont enregistrées, ainsi que les rendez-vous que vous réservez.</li>
             <li>
               <strong>Anthropic</strong> (Claude), qui fait fonctionner Luke : vos messages lui sont transmis pour générer
               les réponses, via son offre professionnelle, qui n’utilise pas vos données pour entraîner ses modèles.
             </li>
             <li><strong>Slack</strong> : une notification interne nous prévient de chaque nouvelle demande.</li>
             <li><strong>Vercel</strong> : l’hébergeur du site.</li>
-            <li><strong>HubSpot</strong> : l’outil de prise de rendez-vous, si vous réservez un créneau.</li>
           </ul>
           <p>
             Certains de ces prestataires sont situés hors de l’Union européenne. Les transferts sont encadrés par les

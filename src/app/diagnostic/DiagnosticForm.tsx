@@ -137,8 +137,6 @@ export function DiagnosticForm() {
     setStep((s) => s + 1);
   }
 
-  const bookingUrl = `${BOOKING_URL}?${new URLSearchParams({ firstname: firstName, email, company }).toString()}`;
-
   if (done) {
     return (
       <div className="rounded-[20px] border border-line bg-white p-6 sm:p-9">
@@ -153,16 +151,16 @@ export function DiagnosticForm() {
           <>
             <p className="mb-5 text-muted">
               Choisissez un moment pour l’échange de 30 minutes avec Rafik. Vos réponses sont déjà enregistrées : il les
-              aura sous les yeux.
+              aura sous les yeux. Le calendrier vous redemande vos coordonnées pour confirmer le rendez-vous.
             </p>
             <iframe
-              src={`${bookingUrl}&embed=true`}
+              src={BOOKING_URL}
               title="Choisir un créneau avec Rafik Kellou"
               className="h-[680px] w-full rounded-2xl border border-line"
             />
             <p className="mt-3 text-sm text-muted">
               Le calendrier ne s’affiche pas ?{' '}
-              <a href={bookingUrl} target="_blank" rel="noopener noreferrer">Ouvrir la prise de rendez-vous</a>
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Ouvrir la prise de rendez-vous</a>
             </p>
           </>
         )}
