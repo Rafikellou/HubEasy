@@ -5,22 +5,23 @@ import { cn } from '@/lib/utils';
 /**
  * Photos of people at work, from Unsplash (free Unsplash License: commercial use, no attribution required).
  * They show client teams in general, never HubEasy's team or a named client: captions must not suggest otherwise.
+ * position: focal point for object-position, when the default centre crop would cut heads.
  * Sources:
  *   equipe-autour-ordinateur  unsplash.com/photos/Of_m3hMsoAA
  *   explication-ecran         unsplash.com/photos/46bom4lObsA
  *   atelier-tableau           unsplash.com/photos/QiUWAuFleVg
  *   duo-ordinateur-crm        unsplash.com/photos/-f0SlS5MYnI
  *   equipe-reunie             unsplash.com/photos/yd_RKGH_RH4
- *   deux-collegues-ecran      unsplash.com/photos/7d-RTKVwhXo
+ *   equipe-ecran-crm          unsplash.com/photos/Y32qbykD69g
  *   atelier-documents         unsplash.com/photos/PSksbOVDhWk
  */
 export const PHOTOS = {
   equipeAutourOrdinateur: { src: '/images/photos/equipe-autour-ordinateur.jpg', alt: 'Quatre collègues souriants autour d’un ordinateur portable' },
   explicationEcran: { src: '/images/photos/explication-ecran.jpg', alt: 'Une femme explique quelque chose à une collègue devant un écran' },
   atelierTableau: { src: '/images/photos/atelier-tableau.jpg', alt: 'Un homme présente des idées sur un tableau blanc à ses collègues' },
-  duoOrdinateur: { src: '/images/photos/duo-ordinateur-crm.jpg', alt: 'Une femme et un homme échangent devant un ordinateur portable ouvert sur un logiciel' },
+  duoOrdinateur: { src: '/images/photos/duo-ordinateur-crm.jpg', alt: 'Une femme et un homme échangent devant un ordinateur portable ouvert sur un logiciel', position: '50% 6%' },
   equipeReunie: { src: '/images/photos/equipe-reunie.jpg', alt: 'Une équipe réunie autour d’un ordinateur portable au bureau' },
-  deuxCollegues: { src: '/images/photos/deux-collegues-ecran.jpg', alt: 'Deux collègues souriants devant un écran, dans un bureau lumineux' },
+  equipeEcran: { src: '/images/photos/equipe-ecran-crm.jpg', alt: 'Quatre collègues regardent ensemble un écran au bureau', position: '50% 12%' },
   atelierDocuments: { src: '/images/photos/atelier-documents.jpg', alt: 'Une équipe travaille sur des documents lors d’un atelier' },
 } as const;
 
@@ -42,11 +43,11 @@ export function Photo({
   chipPosition?: 'bottom-left' | 'top-right' | 'bottom-right';
   priority?: boolean;
 }) {
-  const p = PHOTOS[photo];
+  const p: { src: string; alt: string; position?: string } = PHOTOS[photo];
   return (
     <div className={cn('relative', className)}>
       <div className="relative h-full w-full overflow-hidden rounded-[28px]">
-        <Image src={p.src} alt={p.alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image src={p.src} alt={p.alt} fill sizes={sizes} priority={priority} className="object-cover" style={p.position ? { objectPosition: p.position } : undefined} />
       </div>
       {chip && (
         <div

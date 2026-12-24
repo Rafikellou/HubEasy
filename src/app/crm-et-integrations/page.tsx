@@ -39,7 +39,7 @@ export default function CrmPage() {
           text: 'Cycle de vie des contacts, tableaux de bord, remises partenaires automatiques, accès sécurisés (SSO).',
         },
       ]}
-      photo={{ key: 'deuxCollegues', chip: { label: 'CRM', text: 'Données propres et reliées', tone: 'ok' } }}
+      photo={{ key: 'equipeEcran', chip: { label: 'CRM', text: 'Données propres et reliées', tone: 'ok' } }}
       hub={{
         nodes: [
           { label: 'Salesforce' },
