@@ -64,6 +64,7 @@ export function DiagnosticForm() {
   const [tools, setTools] = useState<string[]>([]);
   const [otherTools, setOtherTools] = useState('');
   const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [choice, setChoice] = useState<'creneau' | 'rappel' | null>(null);
@@ -105,7 +106,9 @@ export function DiagnosticForm() {
     setError(null);
     if (step === 0 && !needs.length) return setError('Choisissez au moins une réponse.');
     if (step === 2) {
-      if (!firstName.trim() || !company.trim()) return setError('Indiquez votre prénom et votre entreprise.');
+      if (!firstName.trim() || !lastName.trim() || !company.trim()) {
+        return setError('Indiquez votre prénom, votre nom et votre entreprise.');
+      }
       if (!EMAIL_RE.test(email.trim())) return setError('Cette adresse email ne semble pas valide.');
       setSending(true);
       const ok = await post({
@@ -115,6 +118,7 @@ export function DiagnosticForm() {
         tools,
         otherTools,
         firstName: firstName.trim(),
+        lastName: lastName.trim(),
         company: company.trim(),
       });
       setSending(false);
@@ -137,6 +141,13 @@ export function DiagnosticForm() {
     setStep((s) => s + 1);
   }
 
+  const bookingUrl = `${BOOKING_URL}?${new URLSearchParams({
+    firstName: firstName.trim(),
+    lastName: lastName.trim(),
+    email: email.trim(),
+    company: company.trim(),
+  }).toString()}`;
+
   if (done) {
     return (
       <div className="rounded-[20px] border border-line bg-white p-6 sm:p-9">
@@ -151,16 +162,16 @@ export function DiagnosticForm() {
           <>
             <p className="mb-5 text-muted">
               Choisissez un moment pour l’échange de 30 minutes avec Rafik. Vos réponses sont déjà enregistrées : il les
-              aura sous les yeux. Le calendrier vous redemande vos coordonnées pour confirmer le rendez-vous.
+              aura sous les yeux.
             </p>
             <iframe
-              src={BOOKING_URL}
+              src={bookingUrl}
               title="Choisir un créneau avec Rafik Kellou"
               className="h-[680px] w-full rounded-2xl border border-line"
             />
             <p className="mt-3 text-sm text-muted">
               Le calendrier ne s’affiche pas ?{' '}
-              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Ouvrir la prise de rendez-vous</a>
+              <a href={bookingUrl} target="_blank" rel="noopener noreferrer">Ouvrir la prise de rendez-vous</a>
             </p>
           </>
         )}
@@ -229,9 +240,14 @@ export function DiagnosticForm() {
 
       {step === 2 && (
         <div className="grid gap-5">
-          <Field label="Prénom">
-            <input value={firstName} onChange={(e) => setFirstName(e.target.value)} autoComplete="given-name" maxLength={80} className={inputClass} />
-          </Field>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field label="Prénom">
+              <input value={firstName} onChange={(e) => setFirstName(e.target.value)} autoComplete="given-name" maxLength={80} className={inputClass} />
+            </Field>
+            <Field label="Nom">
+              <input value={lastName} onChange={(e) => setLastName(e.target.value)} autoComplete="family-name" maxLength={80} className={inputClass} />
+            </Field>
+          </div>
           <Field label="Email professionnel">
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" maxLength={200} className={inputClass} />
           </Field>

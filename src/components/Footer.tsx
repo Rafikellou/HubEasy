@@ -12,7 +12,7 @@ export function Footer() {
         <div>
           <Logo className="text-xl text-white" />
           <p className="mt-3 max-w-[340px]">
-            Agence IA connectée au CRM · Partenaire HubSpot · Paris
+            Agence IA connectée au CRM · Partenaire HubSpot
           </p>
           <p className="mt-3">
             <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>

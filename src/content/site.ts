@@ -4,7 +4,10 @@ export const TAGLINE = 'Des agents IA qui marchent, parce que vos données sont 
 export const DESCRIPTION =
   "Agence IA connectée au CRM : agents IA, applications et sites sur mesure, branchés sur votre CRM, votre ERP, votre facturation et votre e-commerce. Partenaire HubSpot, expert Salesforce.";
 
-/** Booking page for the 30-minute call (Byou). It reads no URL parameters, so nothing is prefilled. */
+/**
+ * Booking page for the 30-minute call (Byou). The diagnostic form appends firstName, lastName, email
+ * and company as URL parameters so the page can prefill its form (once Byou reads them).
+ */
 export const BOOKING_URL = 'https://app.byoucrm.com/rdv/rafik-kellou';
 export const BYOU_URL = 'https://byoucrm.com';
 export const INDEXEL_URL = 'https://www.indexel.com';

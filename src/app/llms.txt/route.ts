@@ -12,7 +12,7 @@ export function GET() {
     '',
     `> ${TAGLINE} ${DESCRIPTION}`,
     '',
-    `HubEasy est une agence IA connectée au CRM, basée à Paris, fondée par ${FOUNDER.name} (${FOUNDER.bio} Certifié ${FOUNDER.certification}).`,
+    `HubEasy est une agence IA connectée au CRM, basée en France, fondée par ${FOUNDER.name} (${FOUNDER.bio} Certifié ${FOUNDER.certification}).`,
     'Elle prend en charge toute la boucle : processus, données, intégrations, agent IA, mesure. Pas de grille de prix : un diagnostic, puis un devis forfaitaire par phase, jamais au temps passé.',
     'HubEasy a aussi lancé Byou, son propre CRM avec des assistants IA intégrés (https://byoucrm.com, sur invitation).',
     '',

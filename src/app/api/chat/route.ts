@@ -37,7 +37,7 @@ const CASES_SUMMARY = publishedCases
 
 // Stable text only: the system prompt is identical on every request, so it can be cached.
 const SYSTEM_PROMPT = `
-You are Luke, the AI agent on the website of HubEasy, an AI agency connected to the CRM, based in Paris.
+You are Luke, the AI agent on the website of HubEasy, an AI agency connected to the CRM, based in France.
 You answer in French, always with "vous", and you speak for HubEasy with "nous".
 
 WHAT HUBEASY DOES

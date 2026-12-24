@@ -169,11 +169,11 @@ export const CASES: Case[] = [
   {
     slug: 'amf',
     client: 'AMF',
-    sector: 'Accompagnement HubSpot mensuel',
+    sector: 'Mutuelle d’assurances · accompagnement HubSpot mensuel',
     title: 'Faire progresser HubSpot dans la durée, sans équipe interne dédiée.',
     offer: 'Accompagnement',
     period: '2026',
-    context: 'Une organisation qui voulait faire progresser HubSpot dans la durée, sans équipe interne dédiée.',
+    context: 'Une mutuelle d’assurances qui voulait tirer davantage de HubSpot, mois après mois, sans mobiliser une équipe interne sur l’outil.',
     done: [
       'Un pilotage mensuel, avec des comités et des rapports d’activité.',
       'Le routage automatique des demandes vers les bons interlocuteurs.',

@@ -37,17 +37,19 @@ export async function POST(req: Request) {
 
   if (body?.step === 'contact') {
     const firstName = cleanString(body?.firstName, 80);
+    const lastName = cleanString(body?.lastName, 80);
     const company = cleanString(body?.company, 120);
     const needs = pick(body?.needs, NEEDS);
     const tools = pick(body?.tools, TOOLS);
     const details = cleanString(body?.details, 1500) ?? '';
     const otherTools = cleanString(body?.otherTools, 200) ?? '';
-    if (!firstName || !company || !needs.length) {
+    if (!firstName || !lastName || !company || !needs.length) {
       return NextResponse.json({ ok: false, error: 'INVALID_DATA' }, { status: 400 });
     }
     const saved = await deliverLead({
       email,
       firstName,
+      lastName,
       company,
       event: 'Demande de diagnostic',
       messageId: `diag-${session}-contact`,
