@@ -44,7 +44,7 @@ export default function AgentsIaPage() {
           text: 'L’agent de ce site. Il répond aux visiteurs et enregistre chaque contact dans Byou, notre CRM. Essayez-le en bas à droite de l’écran.',
         },
       ]}
-      photo={{ key: 'deuxCollegues', chip: { label: 'Agent commercial', text: 'Demande qualifiée · score A' } }}
+      photo={{ key: 'duoOrdinateur', chip: { label: 'Agent commercial', text: 'Demande qualifiée · score A' } }}
       hub={{
         nodes: [
           { label: 'Agent marketing', agent: true },

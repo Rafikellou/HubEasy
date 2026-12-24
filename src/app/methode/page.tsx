@@ -98,7 +98,7 @@ export default function MethodePage() {
         </Lede>
         <Reveal className="mb-16">
           <Photo
-            photo="presentationTablette"
+            photo="atelierDocuments"
             className="h-[clamp(240px,34vw,440px)]"
             chip={<Chip label="Pilotage mensuel" text="Rapport d’activité envoyé" tone="ok" />}
           />

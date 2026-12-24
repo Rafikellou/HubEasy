@@ -342,7 +342,7 @@ export default function HomePage() {
               sizes="(min-width: 1024px) 420px, 60vw"
               chip={<Chip label="Agent commercial" text="Rendez-vous préparé" />}
             />
-            <Photo photo="troisCollegues" className="col-span-2" sizes="(min-width: 1024px) 280px, 40vw" />
+            <Photo photo="explicationEcran" className="col-span-2" sizes="(min-width: 1024px) 280px, 40vw" />
             <Photo
               photo="atelierTableau"
               className="col-span-2"

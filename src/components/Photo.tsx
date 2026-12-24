@@ -3,17 +3,25 @@ import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 /**
- * Photos of people at work (CC0 stock from StockSnap, a single coherent shoot), to bring faces into the site.
+ * Photos of people at work, from Unsplash (free Unsplash License: commercial use, no attribution required).
  * They show client teams in general, never HubEasy's team or a named client: captions must not suggest otherwise.
+ * Sources:
+ *   equipe-autour-ordinateur  unsplash.com/photos/Of_m3hMsoAA
+ *   explication-ecran         unsplash.com/photos/46bom4lObsA
+ *   atelier-tableau           unsplash.com/photos/QiUWAuFleVg
+ *   duo-ordinateur-crm        unsplash.com/photos/-f0SlS5MYnI
+ *   equipe-reunie             unsplash.com/photos/yd_RKGH_RH4
+ *   deux-collegues-ecran      unsplash.com/photos/7d-RTKVwhXo
+ *   atelier-documents         unsplash.com/photos/PSksbOVDhWk
  */
 export const PHOTOS = {
-  equipeAutourOrdinateur: { src: '/images/photos/equipe-autour-ordinateur.jpg', alt: 'Trois collègues échangent en souriant autour d’un ordinateur portable' },
-  deuxCollegues: { src: '/images/photos/deux-collegues-ecran.jpg', alt: 'Deux collègues souriants travaillent devant un écran' },
-  reunionEchange: { src: '/images/photos/reunion-echange.jpg', alt: 'Une équipe échange en réunion devant un tableau de notes' },
-  presentationTablette: { src: '/images/photos/presentation-tablette.jpg', alt: 'Une femme présente un écran sur sa tablette à ses collègues' },
-  troisCollegues: { src: '/images/photos/trois-collegues-ecran.jpg', alt: 'Trois collègues regardent ensemble un écran d’ordinateur' },
-  atelierTableau: { src: '/images/photos/atelier-tableau.jpg', alt: 'Une formatrice anime un atelier devant un tableau de notes' },
-  equipeReunie: { src: '/images/photos/equipe-reunie.jpg', alt: 'Une équipe de tous âges penchée sur un ordinateur portable' },
+  equipeAutourOrdinateur: { src: '/images/photos/equipe-autour-ordinateur.jpg', alt: 'Quatre collègues souriants autour d’un ordinateur portable' },
+  explicationEcran: { src: '/images/photos/explication-ecran.jpg', alt: 'Une femme explique quelque chose à une collègue devant un écran' },
+  atelierTableau: { src: '/images/photos/atelier-tableau.jpg', alt: 'Un homme présente des idées sur un tableau blanc à ses collègues' },
+  duoOrdinateur: { src: '/images/photos/duo-ordinateur-crm.jpg', alt: 'Une femme et un homme échangent devant un ordinateur portable ouvert sur un logiciel' },
+  equipeReunie: { src: '/images/photos/equipe-reunie.jpg', alt: 'Une équipe réunie autour d’un ordinateur portable au bureau' },
+  deuxCollegues: { src: '/images/photos/deux-collegues-ecran.jpg', alt: 'Deux collègues souriants devant un écran, dans un bureau lumineux' },
+  atelierDocuments: { src: '/images/photos/atelier-documents.jpg', alt: 'Une équipe travaille sur des documents lors d’un atelier' },
 } as const;
 
 export type PhotoKey = keyof typeof PHOTOS;
