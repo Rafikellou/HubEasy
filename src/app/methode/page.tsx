@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Chip, Photo } from '@/components/Photo';
 import { Reveal } from '@/components/Reveal';
 import { CardGrid, CtaBand, Eyebrow, Faq, H2, JsonLd, Lede, PageHero, Section, Steps } from '@/components/ui';
 import { SITE_URL } from '@/content/site';
@@ -95,6 +96,13 @@ export default function MethodePage() {
           Un outil ne sert que s’il est utilisé. Après la livraison, nous pouvons former vos équipes et piloter vos outils
           chaque mois.
         </Lede>
+        <Reveal className="mb-16">
+          <Photo
+            photo="presentationTablette"
+            className="h-[clamp(240px,34vw,440px)]"
+            chip={<Chip label="Pilotage mensuel" text="Rapport d’activité envoyé" tone="ok" />}
+          />
+        </Reveal>
         <CardGrid
           min={260}
           items={[

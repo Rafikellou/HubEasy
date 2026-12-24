@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
@@ -233,6 +234,19 @@ export function CtaBand({
       <div aria-hidden className="pointer-events-none absolute -top-40 -right-40 h-[480px] w-[480px] rounded-full bg-[#ffb08a] opacity-60 blur-3xl" />
       <Container className="relative flex flex-wrap items-center justify-between gap-8 py-20 sm:py-24">
         <div className="min-w-0 flex-[1_1_480px]">
+          <div className="mb-6 flex items-center gap-3">
+            <Image
+              src="/images/equipe/rafik-kellou.jpg"
+              alt=""
+              width={56}
+              height={56}
+              className="h-14 w-14 rounded-full object-cover ring-4 ring-white/60"
+            />
+            <p className="text-[15px] leading-tight">
+              <span className="block font-semibold">Rafik Kellou, fondateur</span>
+              <span className="block opacity-80">vous répond directement</span>
+            </p>
+          </div>
           <h2 className="mb-3 text-[38px] font-bold leading-[1] sm:text-[60px]">{title}</h2>
           <p className="max-w-[620px] text-lg">{text}</p>
         </div>

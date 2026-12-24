@@ -39,6 +39,7 @@ export default function AppsEtSitesPage() {
         { title: 'Portails et applications métier', text: 'Des outils internes ou des espaces clients branchés sur vos données.' },
         { title: 'Pages d’inscription et d’événement', text: 'Reliées au CRM dès la première inscription.' },
       ]}
+      photo={{ key: 'equipeReunie', chip: { label: 'Site et CRM', text: 'Catalogue à jour, sans ressaisie', tone: 'ok' } }}
       hub={{
         nodes: [
           { label: 'Site web' },

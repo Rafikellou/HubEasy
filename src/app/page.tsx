@@ -6,6 +6,7 @@ import { visibleCases } from '@/content/cases';
 import { ClientLogo } from '@/components/ClientLogo';
 import { HeroScene } from '@/components/HeroScene';
 import { LoopDiagram } from '@/components/LoopDiagram';
+import { Chip, Photo } from '@/components/Photo';
 import { Reveal } from '@/components/Reveal';
 import { BYOU_URL, CLIENTS, FOUNDER, TAGLINE, getClient } from '@/content/site';
 import { cn } from '@/lib/utils';
@@ -320,8 +321,41 @@ export default function HomePage() {
         </Container>
       </section>
 
+      {/* ---------- People ---------- */}
+      <section className="overflow-hidden bg-paper py-20 sm:py-28">
+        <Container className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1fr_1.3fr]">
+          <Reveal>
+            <Eyebrow>Pour vos équipes</Eyebrow>
+            <H2>
+              Des outils <span className="hl hl-anim">adoptés</span>.
+            </H2>
+            <p className="mb-8 max-w-[520px] text-[18px] text-muted">
+              Un outil ne sert que s’il est utilisé. Nous concevons avec les personnes qui s’en serviront, nous les formons, puis
+              nous ajustons avec elles jusqu’à ce que l’outil fasse partie de leur journée.
+            </p>
+            <ArrowLink href="/methode#accompagnement">Voir l’accompagnement</ArrowLink>
+          </Reveal>
+          <Reveal delay={100} className="grid grid-cols-5 grid-rows-2 gap-4 [height:clamp(360px,48vw,560px)]">
+            <Photo
+              photo="equipeAutourOrdinateur"
+              className="col-span-3 row-span-2"
+              sizes="(min-width: 1024px) 420px, 60vw"
+              chip={<Chip label="Agent commercial" text="Rendez-vous préparé" />}
+            />
+            <Photo photo="troisCollegues" className="col-span-2" sizes="(min-width: 1024px) 280px, 40vw" />
+            <Photo
+              photo="atelierTableau"
+              className="col-span-2"
+              sizes="(min-width: 1024px) 280px, 40vw"
+              chip={<Chip label="Formation" text="Équipe autonome" tone="ok" />}
+              chipPosition="bottom-right"
+            />
+          </Reveal>
+        </Container>
+      </section>
+
       {/* ---------- Offers (bento) ---------- */}
-      <section className="bg-paper py-20 sm:py-28">
+      <section className="py-20 sm:py-28">
         <Container>
           <Reveal>
             <Eyebrow>Ce que nous faisons</Eyebrow>
@@ -400,7 +434,7 @@ export default function HomePage() {
       </section>
 
       {/* ---------- Featured case ---------- */}
-      <section className="py-20 sm:py-28">
+      <section className="bg-paper py-20 sm:py-28">
         <Container>
           <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <div>
@@ -455,7 +489,7 @@ export default function HomePage() {
       </section>
 
       {/* ---------- Method ---------- */}
-      <section className="bg-paper py-20 sm:py-28">
+      <section className="py-20 sm:py-28">
         <Container>
           <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <div>
@@ -471,7 +505,7 @@ export default function HomePage() {
       </section>
 
       {/* ---------- Founder ---------- */}
-      <section className="py-20 sm:py-28">
+      <section className="bg-paper py-20 sm:py-28">
         <Container className="grid grid-cols-1 items-center gap-12 md:grid-cols-[auto_1fr]">
           <Reveal className="relative mx-auto w-fit">
             <div aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 rounded-[32px] bg-orange" />

@@ -4,6 +4,7 @@ import { SITE_URL, getClient } from '@/content/site';
 import type { Case } from '@/content/cases';
 import { ClientLogo } from './ClientLogo';
 import { HubDiagram, type HubNode } from './HubDiagram';
+import { Chip, Photo, type PhotoKey } from './Photo';
 import { Reveal } from './Reveal';
 import { ArrowLink, Container, CtaBand, Eyebrow, Faq, H2, JsonLd, PageHero, Section, Steps, type FaqItem } from './ui';
 
@@ -20,6 +21,7 @@ export function OfferPage({
   itemsTitle,
   items,
   hub,
+  photo,
   example,
   stepsTitle,
   steps,
@@ -33,6 +35,8 @@ export function OfferPage({
   itemsTitle: string;
   items: { title: string; text: ReactNode; caseSlug?: string }[];
   hub?: { center?: string; nodes: HubNode[]; label: string };
+  /** A photo of people at work, shown wide under the hero, with a small interface chip. */
+  photo?: { key: PhotoKey; chip: { label: string; text: string; tone?: 'agent' | 'ok' | 'orange' } };
   example?: { case: Case; text: string };
   stepsTitle?: string;
   steps?: { title: string; text: ReactNode }[];
@@ -53,6 +57,11 @@ export function OfferPage({
       />
 
       <Section>
+        {photo && (
+          <Reveal className="mb-20 sm:mb-24">
+            <Photo photo={photo.key} className="h-[clamp(260px,38vw,480px)]" chip={<Chip {...photo.chip} />} />
+          </Reveal>
+        )}
         <Reveal>
           <Eyebrow>Concrètement</Eyebrow>
           <H2 className="mb-12">{itemsTitle}</H2>

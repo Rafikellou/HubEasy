@@ -1,6 +1,7 @@
+import Image from 'next/image';
 import type { Metadata } from 'next';
 import { Container, Eyebrow } from '@/components/ui';
-import { BOOKING_URL } from '@/content/site';
+import { BOOKING_URL, FOUNDER } from '@/content/site';
 import { DiagnosticForm } from './DiagnosticForm';
 
 export const metadata: Metadata = {
@@ -22,6 +23,13 @@ export default function DiagnosticPage() {
             Un premier échange de 30 minutes pour comprendre votre besoin et vous dire par où commencer. Quatre questions,
             puis vous choisissez un créneau ou vous demandez à être rappelé.
           </p>
+          <div className="mb-8 flex items-center gap-4 rounded-2xl border border-line bg-white p-4 shadow-sm">
+            <Image src={FOUNDER.photo} alt="Rafik Kellou" width={64} height={64} className="h-16 w-16 rounded-full object-cover" />
+            <div className="leading-tight">
+              <p className="font-display text-[17px] font-bold">Rafik Kellou</p>
+              <p className="text-[14px] text-muted">Fondateur · c’est lui que vous rencontrez</p>
+            </div>
+          </div>
           <ul className="mb-8 space-y-3 text-[15px]">
             {[
               'Vous parlez directement à Rafik, qui conçoit et livre.',
