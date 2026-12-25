@@ -25,7 +25,7 @@ export const NAV = [
 /**
  * Client logos, taken from each client's own site (Télécom Paris: its official logo page).
  * w/h are the file's intrinsic ratio; `height` is the displayed height in px, tuned by eye.
- * `mono` logos are shown as a dark silhouette; the others (a block logo) in greyscale.
+ * `mono` logos are shown as a dark silhouette; the others (block logos) in greyscale.
  */
 export const CLIENTS = [
   { slug: 'telecom-paris', name: 'Télécom Paris Executive Education', logo: '/images/clients/telecom-paris.png', w: 328, h: 324, height: 56, mono: false },
@@ -34,6 +34,9 @@ export const CLIENTS = [
   { slug: 'alma', name: 'Alma', logo: '/images/clients/alma.svg', w: 113, h: 32, height: 24, mono: true },
   { slug: 'amf', name: 'AMF, mutuelle d’assurances', logo: '/images/clients/amf.svg', w: 445, h: 181, height: 40, mono: true },
   { slug: 'septeo', name: 'Septeo', logo: '/images/clients/septeo.svg', w: 454, h: 103, height: 24, mono: true },
+  { slug: 'la-tribune', name: 'La Tribune', logo: '/images/clients/la-tribune.svg', w: 1446, h: 174, height: 18, mono: true },
+  { slug: 'icn', name: 'ICN Business School', logo: '/images/clients/icn.png', w: 320, h: 320, height: 50, mono: false },
+  { slug: 'ouidou', name: 'Ouidou', logo: '/images/clients/ouidou.svg', w: 840, h: 196, height: 26, mono: true },
 ] as const;
 
 export type Client = (typeof CLIENTS)[number];

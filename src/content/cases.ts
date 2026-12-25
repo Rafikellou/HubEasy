@@ -1,7 +1,8 @@
 import type { HubNode } from '@/components/HubDiagram';
 
 /**
- * The six client cases, from the texts validated in Dec 2026.
+ * The client cases, from the texts validated in Dec 2026. La Tribune, ICN and Ouidou were added on
+ * 25 Dec 2026 from the project files, with the clients' and Indexel's agreement (confirmed by Rafik).
  * Rule: only real figures, dated and attributed. A result or a quote still awaited from the
  * client is left out (null) rather than shown as a placeholder.
  */
@@ -23,7 +24,7 @@ export type Case = {
   hub: { center: string; centerSub?: string; nodes: HubNode[] };
   /**
    * false: the case is built but kept out of the sitemap and the listings until the client
-   * agrees to its publication (Télécom Paris: at the launch of their site, via Indexel).
+   * agrees to its publication.
    */
   published: boolean;
 };
@@ -64,7 +65,7 @@ export const CASES: Case[] = [
         { label: 'n8n' },
       ],
     },
-    published: false,
+    published: true,
   },
   {
     slug: 'egerie',
@@ -213,6 +214,107 @@ export const CASES: Case[] = [
     hub: {
       center: 'HubSpot',
       nodes: [{ label: 'Salesforce' }, { label: 'Contacts' }, { label: 'Opportunités' }, { label: 'Équipes commerciales' }],
+    },
+    published: true,
+  },
+  {
+    slug: 'la-tribune',
+    client: 'La Tribune',
+    sector: 'Média économique',
+    title: '113 000 contacts triés.',
+    offer: 'CRM et intégrations',
+    period: 'Janvier 2026',
+    context:
+      'Des années de contacts dormaient dans un ancien export Salesforce. Il fallait les trier et les nettoyer, puis les faire entrer dans HubSpot sans créer de doublons.',
+    done: [
+      'Un nettoyage complet des contacts : noms, téléphones et emails remis au même format, valeurs inexploitables écartées.',
+      'Des fiches entreprises fiabilisées : noms, adresses et sites web harmonisés, comptes invalides retirés.',
+      'Un rapprochement par email avec la base HubSpot existante, pour importer les nouveaux contacts sans doublon.',
+      'Un travail entièrement traçable : les données d’origine sont conservées, et chaque correction est documentée.',
+    ],
+    facts: [
+      { value: '113 000', label: 'contacts analysés' },
+      { value: '23 300', label: 'contacts importés dans HubSpot' },
+      { value: '9 242', label: 'entreprises nettoyées' },
+    ],
+    result: null,
+    quote: null,
+    hub: {
+      center: 'HubSpot',
+      nodes: [
+        { label: 'Export Salesforce' },
+        { label: 'Contacts' },
+        { label: 'Entreprises' },
+        { label: 'Nettoyage' },
+        { label: 'Dédoublonnage' },
+      ],
+    },
+    published: true,
+  },
+  {
+    slug: 'icn',
+    client: 'ICN Business School',
+    sector: 'École de commerce',
+    title: 'Parents et étudiants reliés.',
+    offer: 'CRM et intégrations',
+    period: '2025-2026',
+    partner: { name: 'Indexel', url: 'https://www.indexel.com' },
+    context:
+      'Dans une école, un projet d’études se décide souvent en famille. ICN disposait d’un HubSpot déjà riche, et voulait mieux relier les fiches des étudiants à celles de leurs parents.',
+    done: [
+      'Un audit complet de HubSpot : données, automatisations, sources de contacts, score et relances.',
+      'Un formulaire en plusieurs étapes, qui distingue dès le départ un étudiant d’un parent.',
+      'Une automatisation qui retrouve la fiche du parent, ou la crée, puis la relie à celle de l’étudiant.',
+      'Des recommandations concrètes pour des formulaires plus courts, des relances selon le comportement et un score plus juste.',
+    ],
+    facts: [],
+    result: null,
+    quote: null,
+    hub: {
+      center: 'HubSpot',
+      nodes: [
+        { label: 'Étudiants' },
+        { label: 'Parents' },
+        { label: 'Formulaires' },
+        { label: 'Relances' },
+        { label: 'Score' },
+      ],
+    },
+    published: true,
+  },
+  {
+    slug: 'ouidou',
+    client: 'Ouidou',
+    sector: 'Services numériques',
+    title: 'Du clic au client.',
+    offer: 'CRM et intégrations',
+    period: 'Été 2026',
+    partner: { name: 'Indexel', url: 'https://www.indexel.com' },
+    context:
+      'Ouidou lançait des campagnes LinkedIn et Google pour trouver de nouveaux clients. Il fallait que chaque lead arrive dans HubSpot, soit suivi par un commercial et reste rattaché à sa campagne.',
+    done: [
+      'LinkedIn Ads et ses formulaires reliés à HubSpot : les leads arrivent dans le CRM sans ressaisie.',
+      'Un seul parcours de lead, quel que soit le canal : LinkedIn, Google Ads ou formulaire du site.',
+      'Trois événements de conversion, du prospect qualifié au client, pour juger les campagnes sur les ventes et pas seulement sur les clics.',
+      'Un tableau de bord qui suit chaque campagne, du premier lead jusqu’à la transaction.',
+      'Une présentation aux commerciaux et trois tutoriels vidéo pour prendre l’outil en main.',
+    ],
+    facts: [
+      { value: '1', label: 'parcours de lead pour tous les canaux' },
+      { value: '3', label: 'événements de conversion suivis' },
+      { value: '3', label: 'tutoriels vidéo pour l’équipe' },
+    ],
+    result: null,
+    quote: null,
+    hub: {
+      center: 'HubSpot',
+      nodes: [
+        { label: 'LinkedIn Ads' },
+        { label: 'Google Ads' },
+        { label: 'Site web' },
+        { label: 'Commerciaux' },
+        { label: 'Tableau de bord' },
+      ],
     },
     published: true,
   },

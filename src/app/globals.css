@@ -154,10 +154,16 @@
 
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee { animation: marquee 40s linear infinite; }
+.logo-marquee:hover .marquee { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; }
   .hl-anim { background-size: 100% 0.46em; }
+  .marquee { animation: none; }
+  /* Client logos: no scrolling, so wrap them to keep every logo visible. */
+  .logo-marquee .marquee { width: 100%; }
+  .logo-marquee ul { flex: 1 1 100%; flex-wrap: wrap; justify-content: center; row-gap: 28px; }
+  .logo-marquee ul[aria-hidden] { display: none; }
 }
 
 /* Long-form text: blog articles and legal pages. */

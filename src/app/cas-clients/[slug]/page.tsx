@@ -90,7 +90,7 @@ export default async function CasePage({ params }: Props) {
                     <span
                       className={cn(
                         'block font-display leading-none font-bold tracking-[-0.04em]',
-                        f.value.length > 6 ? 'text-[34px] sm:text-[40px]' : 'text-[44px] sm:text-[56px]',
+                        f.value.length > 7 ? 'text-[34px] sm:text-[40px]' : 'text-[44px] sm:text-[56px]',
                       )}
                     >
                       {f.value}

@@ -9,7 +9,7 @@ import { getClient } from '@/content/site';
 export const metadata: Metadata = {
   title: 'Cas clients',
   description:
-    'Télécom Paris, Egerie, Qlower, Alma, AMF, Septeo : ce que nous avons construit pour chacun, avec les faits et les chiffres réels.',
+    'Télécom Paris, Egerie, Qlower, Alma, AMF, Septeo, La Tribune, ICN, Ouidou : ce que nous avons construit pour chacun, avec les faits et les chiffres réels.',
 };
 
 export default function CasClientsPage() {

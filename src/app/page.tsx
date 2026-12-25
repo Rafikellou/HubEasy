@@ -169,7 +169,7 @@ function ProblemCard({
 }
 
 export default function HomePage() {
-  // Télécom Paris leads once it can be published; until then the Egerie case takes its place.
+  // Télécom Paris leads; Egerie takes its place if that case is ever unpublished.
   const featured = visibleCases.find((c) => c.slug === 'telecom-paris') ?? visibleCases.find((c) => c.slug === 'egerie')!;
   const others = visibleCases.filter((c) => c.slug !== featured.slug);
 
@@ -227,15 +227,22 @@ export default function HomePage() {
 
       {/* ---------- Logos ---------- */}
       <section className="border-y border-line bg-white">
-        <Container className="flex flex-col items-center gap-7 py-10 lg:flex-row lg:justify-between">
+        <Container className="flex flex-col items-center gap-8 py-10">
           <p className="flex-none text-[12.5px] font-semibold tracking-[0.12em] text-muted uppercase">Ils nous font confiance</p>
-          <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
-            {CLIENTS.map((c) => (
-              <li key={c.slug} className="transition-opacity hover:opacity-100 [&_img]:transition-all [&_img:hover]:opacity-100">
-                <ClientLogo client={c} />
-              </li>
-            ))}
-          </ul>
+          {/* Two identical lists: the track moves by half its width, so the loop has no visible jump. */}
+          <div className="logo-marquee w-full overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+            <div className="marquee flex w-max">
+              {[false, true].map((copy) => (
+                <ul key={String(copy)} aria-hidden={copy || undefined} className="flex flex-none items-center">
+                  {CLIENTS.map((c) => (
+                    <li key={c.slug} className="flex-none pr-14 sm:pr-20">
+                      <ClientLogo client={c} />
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
         </Container>
       </section>
 
@@ -453,7 +460,7 @@ export default function HomePage() {
                 <p
                   className={cn(
                     'mb-2 font-display leading-none font-bold tracking-[-0.04em]',
-                    f.value.length > 6 ? 'text-[34px] sm:text-[40px]' : 'text-[44px] sm:text-[56px]',
+                    f.value.length > 7 ? 'text-[34px] sm:text-[40px]' : 'text-[44px] sm:text-[56px]',
                   )}
                 >
                   {f.value}
@@ -463,10 +470,7 @@ export default function HomePage() {
             ))}
           </Reveal>
 
-          <div
-            className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))]"
-            style={{ ['--cols' as string]: others.length }}
-          >
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {others.map((c, i) => {
               const client = getClient(c.slug);
               return (
@@ -484,6 +488,20 @@ export default function HomePage() {
                 </Reveal>
               );
             })}
+            {/* Fills the last cell of the grid when the number of cases is odd. */}
+            {others.length % 2 === 1 && (
+              <Reveal delay={others.length * 70}>
+                <Link
+                  href="/cas-clients"
+                  className="group flex h-full flex-col justify-between gap-6 rounded-[22px] bg-ink p-6 text-white no-underline transition-transform duration-300 hover:-translate-y-1 hover:text-white"
+                >
+                  <span className="font-display text-[22px] leading-[1.1] font-bold">Tous les cas</span>
+                  <span className="text-[14px] font-semibold text-orange-soft">
+                    Voir la liste <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                  </span>
+                </Link>
+              </Reveal>
+            )}
           </div>
         </Container>
       </section>
