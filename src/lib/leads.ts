@@ -1,5 +1,5 @@
 /**
- * Delivers a lead from the site (Luke or the diagnostic form) to:
+ * Delivers a lead from the site (Luke) to:
  *  - Byou CRM, if BYOU_API_KEY is set (key with the "events" right): the contact is created or
  *    updated by email (/identify), then what the visitor told us goes on its activity as an event
  *    (the API has no notes). API doc: app.byoucrm.com/api.

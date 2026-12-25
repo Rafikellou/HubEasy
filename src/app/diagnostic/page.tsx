@@ -2,12 +2,12 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import { Container, Eyebrow } from '@/components/ui';
 import { BOOKING_URL, FOUNDER } from '@/content/site';
-import { DiagnosticForm } from './DiagnosticForm';
+import { ByouJourney } from './ByouJourney';
 
 export const metadata: Metadata = {
   title: 'Réserver un diagnostic',
   description:
-    'Un premier échange de 30 minutes avec Rafik Kellou pour comprendre votre besoin et vous dire par où commencer. Quatre questions, puis un créneau ou un rappel.',
+    'Un premier échange de 30 minutes avec Rafik Kellou pour comprendre votre besoin et vous dire par où commencer. Trois questions, puis un créneau ou un rappel.',
 };
 
 export default function DiagnosticPage() {
@@ -20,7 +20,7 @@ export default function DiagnosticPage() {
           <Eyebrow>Diagnostic</Eyebrow>
           <h1 className="mb-6 text-[46px] leading-[0.98] font-bold sm:text-[68px]">Parlons <span className="hl">projet</span>.</h1>
           <p className="mb-6 text-[19px] text-muted">
-            Un premier échange de 30 minutes pour comprendre votre besoin et vous dire par où commencer. Quatre questions,
+            Un premier échange de 30 minutes pour comprendre votre besoin et vous dire par où commencer. Trois questions,
             puis vous choisissez un créneau ou vous demandez à être rappelé.
           </p>
           <div className="mb-8 flex items-center gap-4 rounded-2xl border border-line bg-white p-4 shadow-sm">
@@ -50,7 +50,7 @@ export default function DiagnosticPage() {
           </p>
         </div>
         <div className="min-w-0 flex-[2_1_520px]">
-          <DiagnosticForm />
+          <ByouJourney fallbackUrl={BOOKING_URL} />
         </div>
       </Container>
     </section>
