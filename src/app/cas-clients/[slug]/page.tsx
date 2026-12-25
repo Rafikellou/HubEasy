@@ -126,7 +126,7 @@ export default async function CasePage({ params }: Props) {
           <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_2fr]">
             <Reveal>
               <Eyebrow>Et après</Eyebrow>
-              <H2>Le résultat</H2>
+              <H2>{c.result ? 'Le résultat' : 'Leur avis'}</H2>
             </Reveal>
             <Reveal>
               {c.result && (

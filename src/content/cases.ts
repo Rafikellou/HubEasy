@@ -238,7 +238,11 @@ export const CASES: Case[] = [
       { value: '9 242', label: 'entreprises nettoyées' },
     ],
     result: null,
-    quote: null,
+    // Approved by the client (confirmed by Rafik, 25 Dec 2026).
+    quote: {
+      text: 'HubEasy a tout de suite compris notre enjeu et a été efficace. Nous avons pu nous reposer sur son expérience du nettoyage de données.',
+      author: 'La Tribune',
+    },
     hub: {
       center: 'HubSpot',
       nodes: [
@@ -269,7 +273,11 @@ export const CASES: Case[] = [
     ],
     facts: [],
     result: null,
-    quote: null,
+    // Approved by the client (confirmed by Rafik, 25 Dec 2026).
+    quote: {
+      text: 'HubEasy a su nous montrer le modèle de données qu’il fallait dans notre cas précis. Grâce à cela, nous avons pu corriger de nombreux bugs dans nos données.',
+      author: 'ICN Business School',
+    },
     hub: {
       center: 'HubSpot',
       nodes: [
@@ -305,7 +313,11 @@ export const CASES: Case[] = [
       { value: '3', label: 'tutoriels vidéo pour l’équipe' },
     ],
     result: null,
-    quote: null,
+    // Approved by the client (confirmed by Rafik, 25 Dec 2026).
+    quote: {
+      text: 'HubEasy a été ultra disponible et à l’écoute tout au long de la mission. Nous avons mis en place notre système de création de leads avec LinkedIn, avec des tableaux de bord ultra précis. Notre équipe commerciale a enfin pu voir et reconnaître le travail de l’équipe marketing.',
+      author: 'Ouidou',
+    },
     hub: {
       center: 'HubSpot',
       nodes: [
