@@ -25,7 +25,6 @@ export const metadata: Metadata = {
     template: `%s · ${SITE_NAME}`,
   },
   description: DESCRIPTION,
-  icons: { icon: '/favicon.png' },
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
@@ -48,7 +47,7 @@ const organization = {
       '@id': `${SITE_URL}/#organisation`,
       name: SITE_NAME,
       url: SITE_URL,
-      logo: `${SITE_URL}/favicon.png`,
+      logo: `${SITE_URL}/images/marque/logo-hubeasy.png`,
       description: DESCRIPTION,
       slogan: TAGLINE,
       areaServed: 'FR',
