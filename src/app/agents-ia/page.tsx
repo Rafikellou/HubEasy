@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { AskLuke } from '@/components/AskLuke';
 import { OfferPage } from '@/components/OfferPage';
 import { visibleCases } from '@/content/cases';
 
@@ -41,7 +42,12 @@ export default function AgentsIaPage() {
         },
         {
           title: 'Luke',
-          text: 'L’agent de ce site. Il répond aux visiteurs et enregistre chaque contact dans Byou, notre CRM. Essayez-le en bas à droite de l’écran.',
+          text: (
+            <>
+              L’agent de ce site. Il répond aux visiteurs et enregistre chaque contact dans Byou, notre CRM.{' '}
+              <AskLuke>Essayez-le</AskLuke>
+            </>
+          ),
         },
       ]}
       photo={{ key: 'duoOrdinateur', chip: { label: 'Agent commercial', text: 'Demande qualifiée · score A' } }}

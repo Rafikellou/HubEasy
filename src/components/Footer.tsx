@@ -43,7 +43,7 @@ export function Footer() {
           </ul>
         </nav>
       </Container>
-      <Container className="flex flex-wrap justify-between gap-4 border-t border-white/10 py-6">
+      <Container className="flex flex-wrap justify-between gap-4 border-t border-white/10 pt-6 pb-24">
         <span>© {new Date().getFullYear()} HubEasy</span>
         <span className="flex gap-5">
           <Link href="/mentions-legales" className={linkClass}>Mentions légales</Link>

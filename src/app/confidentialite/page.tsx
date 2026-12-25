@@ -26,7 +26,8 @@ export default function ConfidentialitePage() {
             </li>
             <li>
               <strong>Les échanges avec Luke</strong>, l’agent IA du site : vos messages, et les coordonnées que vous lui
-              donnez si vous souhaitez être recontacté.
+              donnez si vous souhaitez être recontacté. La discussion est aussi gardée dans votre navigateur, jusqu’à la
+              fermeture de l’onglet, pour que vous puissiez la reprendre.
             </li>
             <li>
               <strong>La mesure d’audience</strong> : des données de navigation (pages vues, appareil) via Google Tag

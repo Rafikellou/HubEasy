@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import type { Metadata } from 'next';
+import { AskLuke } from '@/components/AskLuke';
 import { Container, Eyebrow } from '@/components/ui';
 import { BOOKING_URL, FOUNDER } from '@/content/site';
 import { ByouJourney } from './ByouJourney';
@@ -40,11 +41,11 @@ export default function DiagnosticPage() {
             {[
               'Vous parlez directement à Rafik, qui conçoit et livre.',
               'Aucun engagement : la feuille de route issue du diagnostic vous appartient.',
-              'Vous pouvez aussi poser vos questions à Luke, en bas à droite de l’écran.',
-            ].map((t) => (
-              <li key={t} className="flex gap-3">
+              <>Une question avant ? <AskLuke>Demandez à Luke</AskLuke>, notre agent IA.</>,
+            ].map((t, i) => (
+              <li key={i} className="flex gap-3">
                 <span aria-hidden className="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-full bg-ink text-[11px] text-white">✓</span>
-                {t}
+                <span>{t}</span>
               </li>
             ))}
           </ul>

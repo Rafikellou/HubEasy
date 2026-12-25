@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import { AskLuke } from './AskLuke';
 
 export function Container({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cn('mx-auto w-full max-w-[1200px] px-5 sm:px-8', className)}>{children}</div>;
@@ -224,7 +225,7 @@ export function Faq({ items, title = 'Vos questions', tone = 'stone' }: { items:
 /** The single orange band of a page. */
 export function CtaBand({
   title = 'Parlons de votre projet.',
-  text = 'Un premier échange de 30 minutes pour comprendre votre besoin et vous dire par où commencer. Vous pouvez aussi poser vos questions à Luke, notre agent IA, en bas à droite de l’écran.',
+  text = 'Un premier échange de 30 minutes pour comprendre votre besoin et vous dire par où commencer.',
 }: {
   title?: string;
   text?: string;
@@ -249,6 +250,9 @@ export function CtaBand({
           </div>
           <h2 className="mb-3 text-[38px] font-bold leading-[1] sm:text-[60px]">{title}</h2>
           <p className="max-w-[620px] text-lg">{text}</p>
+          <p className="mt-3 text-lg">
+            Une question avant ? <AskLuke>Demandez à Luke, notre agent IA</AskLuke>
+          </p>
         </div>
         <ButtonLink href="/diagnostic" variant="dark" className="px-7 py-4">
           Réserver un diagnostic

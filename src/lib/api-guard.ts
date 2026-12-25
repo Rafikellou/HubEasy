@@ -65,7 +65,7 @@ export function guard(req: Request, opts: GuardOptions): NextResponse | null {
   }
   if (overLimit(`${opts.name}:${clientIp(req)}`, opts.limit, opts.windowMs ?? 60_000)) {
     return NextResponse.json(
-      { error: 'RATE_LIMITED', content: "Doucement ! Réessaie dans une minute." },
+      { error: 'RATE_LIMITED', content: "Doucement ! Réessayez dans une minute." },
       { status: 429, headers: { 'Retry-After': '60' } },
     );
   }

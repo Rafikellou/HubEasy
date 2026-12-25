@@ -152,6 +152,29 @@
 }
 .pulse { animation: pulse-ring 1.6s ease-out infinite; }
 
+/* Luke: a small hop now and then on the chat button, a few times only. */
+@keyframes luke-hop {
+  0%, 93%, 100% { transform: translateY(0); }
+  94.5% { transform: translateY(-10px); }
+  96% { transform: translateY(0); }
+  97.2% { transform: translateY(-4px); }
+  98.4% { transform: translateY(0); }
+}
+.luke-hop { animation: luke-hop 16s ease-in-out 6; }
+.luke-hop:hover { animation-play-state: paused; }
+
+@keyframes luke-panel {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.luke-panel { transform-origin: bottom right; animation: luke-panel 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+@keyframes luke-dot {
+  0%, 60%, 100% { transform: none; opacity: 0.4; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+.luke-dot { animation: luke-dot 1.1s ease-in-out infinite; }
+
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee { animation: marquee 40s linear infinite; }
 .logo-marquee:hover .marquee { animation-play-state: paused; }
