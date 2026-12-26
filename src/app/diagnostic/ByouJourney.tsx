@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from 'react';
  * back to this page (next/script would load it only once per visit).
  * If the journey never reports a height (blocked iframe, network), a direct booking link is shown.
  */
-const SLUG = 'hubeasy';
+const SLUG = 'diagnostic';
 const ORIGIN = 'https://app.byoucrm.com';
 const SCRIPT_SRC = `${ORIGIN}/api/public/journeys/${SLUG}/embed.js`;
 

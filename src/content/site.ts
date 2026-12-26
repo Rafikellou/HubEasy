@@ -8,7 +8,7 @@ export const DESCRIPTION =
  * Booking page for the 30-minute call (Byou). The diagnostic form appends firstName, lastName, email
  * and company as URL parameters so the page can prefill its form (once Byou reads them).
  */
-export const BOOKING_URL = 'https://app.byoucrm.com/rdv/rafik-kellou';
+export const BOOKING_URL = 'https://app.byoucrm.com/rdv/rafik-hubeasy';
 export const BYOU_URL = 'https://byoucrm.com';
 export const INDEXEL_URL = 'https://www.indexel.com';
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/hubeasy';
